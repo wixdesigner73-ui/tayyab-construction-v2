@@ -8,6 +8,7 @@ function setMeta(sel, attr, key, val) {
 }
 
 export default function Seo({ title, desc, path, image = '/img/project-villa.webp', jsonLd }) {
+  if (typeof document === 'undefined') { (globalThis.__SEO_LD ||= []).push(...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])); return null; }
   useEffect(() => {
     document.title = title;
     setMeta('meta[name="description"]', 'name', 'description', desc);
