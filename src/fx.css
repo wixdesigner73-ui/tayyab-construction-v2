@@ -232,3 +232,4 @@ img[loading="lazy"].ld { opacity: 1; filter: none; }
 @keyframes megaIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (max-width: 1100px) { .mega { display: none; } }
 .mega-feat::after { content:""; position:absolute; inset:0; background: linear-gradient(to top, rgba(18,34,59,.95) 25%, rgba(18,34,59,.35)); } .mf-body { z-index: 1; } .mega-feat img { opacity: .6; }
+.hero::before { background: linear-gradient(rgba(10,20,36,.62), rgba(10,20,36,.55) 60%, rgba(10,20,36,.7)); } .hero-bg { background-position: center 60%; }

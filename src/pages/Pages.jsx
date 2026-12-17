@@ -21,7 +21,7 @@ export function About() {
         <p data-reveal>Execution on site follows a disciplined and methodical process. Skilled labour, experienced supervisors, and structured workflows allow consistent progress while maintaining strict quality control. Every phase is monitored closely so timelines are met without compromising workmanship, and safety protocols and industry standards remain a constant priority.</p>
         <p data-reveal>Client collaboration is central to the approach. Transparent communication channels, regular updates and milestones aligned with client requirements mean expectations are managed effectively and adjustments can be made proactively.</p>
       </div>
-      <figure className="about-fig" data-slide="right"><img data-zoom src={IMG('site-foundation.webp')} alt="Tayyab Construction supervisor inspecting foundation reinforcement" loading="lazy" /></figure>
+      <figure className="about-fig" data-slide="right"><img data-zoom src={IMG('trench-2.webp')} alt="Tayyab Construction staff measuring a foundation trench" loading="lazy" /></figure>
     </div></section>
     <section className="stats"><div className="wrap stats-grid">{STATS.map((s) => <Stat key={s.label} {...s} />)}</div></section>
     <section className="sec soft"><div className="wrap">

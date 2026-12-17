@@ -27,7 +27,7 @@ function Hero() {
   return (
     <section className="hero-wrap">
       <div className="hero">
-        <div className="hero-bgw"><div className="hero-bg" data-parallax style={{ backgroundImage: `url(${IMG('towercrane.webp')})` }} /></div>
+        <div className="hero-bgw"><div className="hero-bg" data-parallax style={{ backgroundImage: `url(${IMG('hero-house.webp')})` }} /></div>
         <div className="hero-in">
           <h3 className="eyebrow light" data-reveal>Welcome to Tayyab Construction</h3>
           <h1 data-words><Words text="Building your vision from ground to completion." /></h1>
@@ -50,7 +50,7 @@ function About() {
     <section className="sec about-h">
       <div className="wrap about-h-grid">
         <div className="about-h-img" data-slide="left">
-          <div className="imgbox"><img data-parallax src={IMG('site-foundation.webp')} alt="Tayyab Construction supervisor inspecting foundation reinforcement" loading="lazy" /></div>
+          <div className="imgbox"><img data-parallax src={IMG('trench-1.webp')} alt="Tayyab Construction staff checking foundation trenches on site" loading="lazy" /></div>
           <div className="about-badge"><b>20+</b><span>Years of experience</span></div>
         </div>
         <div className="about-h-copy">

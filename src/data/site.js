@@ -66,7 +66,10 @@ imgBySlug['exterior-finishing-services'] = 'apartment.webp';
 imgBySlug['godown-construction-services'] = 'warehouse.webp';
 imgBySlug['warehouse-storage-construction-services'] = 'project-storage.webp';
 imgBySlug['warehouse-construction-services'] = 'warehouse.webp';
-imgBySlug['real-estate-consultancy'] = 'plans.webp';
+imgBySlug['real-estate-consultancy'] = 'office-desk.webp';
+imgBySlug['residential-construction-services'] = 'facade-render.webp';
+imgBySlug['residential-real-estate-consultancy'] = 'office-desk.webp';
+imgBySlug['foundation-works'] = 'trench-1.webp';
 imgBySlug['technical-and-finishing-services'] = 'blueprint.webp';
 imgBySlug['map-drawing-services'] = 'project-map.webp';
 
@@ -116,6 +119,8 @@ export const GALLERY = [
   { src: IMG('rebar.webp'), alt: 'Workers on a reinforced concrete deck', cap: 'Concrete and steel' },
   { src: IMG('site-brickwork.webp'), alt: 'Brick masonry and plinth work in progress', cap: 'Masonry and plinth work' },
   { src: IMG('project-storage.webp'), alt: 'Storage facility under construction with cranes and machinery', cap: 'Storage facility' },
+  { src: IMG('trench-1.webp'), alt: 'Foundation trenches marked out with string lines, with site staff in Tayyab Construction vests', cap: 'Foundation excavation' },
+  { src: IMG('trench-2.webp'), alt: 'Site staff measuring a foundation trench against string lines', cap: 'Trench measurement' },
   { src: IMG('team.webp'), alt: 'Site supervisors reviewing a concrete deck', cap: 'Site supervision' },
   { src: IMG('climb.webp'), alt: 'Workers assembling reinforcement cages on a high-rise site', cap: 'Reinforcement works' },
   { src: IMG('project-coldstorage.webp'), alt: 'Interior of a cold storage building under construction', cap: 'Cold storage interior' },
@@ -134,6 +139,8 @@ export const PROJECTS = [
   { title: 'Storage Facility', cat: 'Warehouse & Storage', img: IMG('project-storage.webp'), text: 'Storage facility construction by Tayyab Construction Company.' },
   { title: 'Cold Storage', cat: 'Warehouse & Storage', img: IMG('project-coldstorage.webp'), text: 'Cold storage building shown under construction.' },
   { title: 'Foundation Works', cat: 'Residential', img: IMG('site-foundation.webp'), text: 'Reinforcement inspection ahead of foundation concrete.' },
+  { title: 'Foundation Excavation', cat: 'Residential', img: IMG('trench-1.webp'), text: 'Foundation trenches excavated and string-lined to the drawings, with site staff checking levels and widths before reinforcement.' },
+  { title: 'Facade Design', cat: 'Residential', img: IMG('facade-render.webp'), text: 'Three-storey classical facade design with arched ground-floor windows, tall framed openings and a balustraded roofline. Shown as a design render.' },
   { title: 'Map Drawing', cat: 'Architectural Planning', img: IMG('project-map.webp'), text: 'Recent map drawing completed by Tayyab Construction Company.' },
 ];
 
