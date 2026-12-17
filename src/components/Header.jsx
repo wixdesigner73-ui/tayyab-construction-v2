@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { IMG, SITE, categories, childrenOf, CATEGORY_ORDER, PROJECTS } from '../data/site';
+import { CircleArrow } from './ui';
 
 const CATS = [...categories].sort((a, b) => CATEGORY_ORDER.indexOf(a.path) - CATEGORY_ORDER.indexOf(b.path));
 const PAGES_MENU = [
@@ -21,18 +22,19 @@ const Chevron = () => <svg width="10" height="6" viewBox="0 0 9 6" aria-hidden="
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
-  useEffect(() => { setOpen(false); }, [pathname]);
+  const [shut, setShut] = useState(false);
+  const { pathname, hash } = useLocation();
+  useEffect(() => { setOpen(false); setShut(true); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }, [pathname, hash]);
   useEffect(() => { document.body.classList.toggle('lock', open); }, [open]);
   const cls = ({ isActive }) => (isActive ? 'active' : '');
   return (
-    <header className={`hdr ${open ? 'open' : ''}`}>
+    <header className={`hdr ${open ? 'open' : ''} ${shut ? 'shut' : ''}`}>
       <div className="hdr-in">
-        <Logo />
-        <nav className="nav" aria-label="Primary">
+        <Logo light />
+        <nav className="nav" aria-label="Primary" onMouseLeave={() => setShut(false)}>
           <NavLink to="/" end className={cls}>Home</NavLink>
           <NavLink to="/about-us/" className={cls}>About Us</NavLink>
-          <div className="nav-item has-sub">
+          <div className="nav-item has-sub has-mega" onMouseEnter={() => setShut(false)}>
             <NavLink to="/our-services/" className={({ isActive }) => (isActive || pathname.startsWith('/our-services/') ? 'active' : '')}>Services<Chevron /></NavLink>
             <div className="sub mega" role="menu" aria-label="Services">
               <div className="mega-in">
@@ -45,14 +47,14 @@ export default function Header() {
               </div>
             </div>
           </div>
-          <div className="nav-item has-sub">
+          <div className="nav-item has-sub" onMouseEnter={() => setShut(false)}>
             <NavLink to="/projects/" className={cls}>Projects<Chevron /></NavLink>
             <div className="sub" role="menu" aria-label="Projects">
-              {PROJECTS.map((p) => <Link key={p.title} to="/projects/" role="menuitem">{p.title}</Link>)}
+              {PROJECTS.map((p) => <Link key={p.title} to={`/projects/#${p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} role="menuitem">{p.title}</Link>)}
             </div>
           </div>
           <NavLink to="/blogs/" className={cls}>Blog</NavLink>
-          <div className="nav-item has-sub">
+          <div className="nav-item has-sub" onMouseEnter={() => setShut(false)}>
             <a href="#pages" onClick={(e) => e.preventDefault()} className={PAGES_MENU.some((m) => m.to === pathname) ? 'active' : ''}>Pages<Chevron /></a>
             <div className="sub" role="menu" aria-label="Pages">
               {PAGES_MENU.map((m) => <Link key={m.to} to={m.to} role="menuitem">{m.label}</Link>)}

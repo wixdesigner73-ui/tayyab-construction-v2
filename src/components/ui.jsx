@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCountUp, useInView, gsap, ScrollTrigger, reducedMotion } from './hooks';
 
@@ -21,7 +21,7 @@ export function Accordion({ items }) {
         <div className={`acc-item ${open === i ? 'open' : ''}`} key={it.q}>
           <h3>
             <button aria-expanded={open === i} aria-controls={`acc-${i}`} id={`acc-b-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>
-              <span>{it.q}</span><i aria-hidden="true" />
+              <span>{it.q}</span><svg className="acc-ar" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
           </h3>
           <div className="acc-panel" id={`acc-${i}`} role="region" aria-labelledby={`acc-b-${i}`}>
@@ -33,6 +33,14 @@ export function Accordion({ items }) {
   );
 }
 
+export function Words({ text }) {
+  return text.split(' ').map((w, i) => <Fragment key={i}><span className="wd"><span style={{ '--i': i }}>{w}</span></span>{' '}</Fragment>);
+}
+
+export function CircleArrow() {
+  return <svg className="carr" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.6" stroke="currentColor" strokeWidth="1.5" /><path d="M6.5 10h7M10.5 7l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+
 export function Arrow() {
   return <svg className="arr" width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.8" /></svg>;
 }
@@ -41,7 +49,7 @@ export function SecHead({ eyebrow, title, text, center = false, children }) {
   return (
     <div className={`sec-head ${center ? 'center' : ''}`}>
       {eyebrow && <h3 className="eyebrow" data-reveal>{eyebrow}</h3>}
-      <h2 className="rv" data-reveal>{title}</h2>
+      <h2 className="rv" data-words><Words text={title} /></h2>
       {text && <p className="lead" data-reveal>{text}</p>}
       {children}
     </div>
@@ -54,7 +62,7 @@ export function PageHero({ title, intro, image, children, crumbs = [] }) {
     <section className="phero">
       <div className="phero-box" style={image ? { backgroundImage: `url(${image})` } : undefined}>
         <div className="phero-in">
-          <h1 data-reveal className="rv">{title}</h1>
+          <h1 data-words className="rv"><Words text={title} /></h1>
           {crumbs.length > 0 && (
             <nav className="crumbs" aria-label="Breadcrumb">
               {crumbs.map((c, i) => <span key={i}>{c.to ? <Link to={c.to}>{c.label}</Link> : c.label}</span>)}
@@ -74,9 +82,9 @@ export function CTA({ title = "Let's build something great together!", text = 'T
       <div className="wrap">
         <div className="cta-box">
           <div className="cta-copy">
-            <h2 className="rv" data-reveal>{title}</h2>
+            <h2 className="rv" data-words><Words text={title} /></h2>
             <p data-reveal>{text}</p>
-            <Link className="btn btn-accent" to="/contact-us/" data-reveal>{label}<Arrow /></Link>
+            <Link className="btn btn-accent" to="/contact-us/" data-reveal>{label}<CircleArrow /></Link>
           </div>
         </div>
       </div>

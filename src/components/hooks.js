@@ -9,7 +9,7 @@ export const reducedMotion = () => typeof window !== 'undefined' && window.match
 // adds .in to elements with [data-reveal] when they enter the viewport
 export function useReveals(dep) {
   useEffect(() => {
-    const els = document.querySelectorAll('[data-reveal]');
+    const els = document.querySelectorAll('[data-reveal], [data-words]');
     if (reducedMotion() || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
     const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     els.forEach((e) => io.observe(e));

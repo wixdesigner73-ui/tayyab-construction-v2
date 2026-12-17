@@ -45,7 +45,7 @@ export function Projects() {
       intro="A selection of work from Tayyab Construction Company's portfolio. More projects are being added as they are documented." />
     <section className="proj-page"><div className="wrap">
       {PROJECTS.map((p, i) => (
-        <article className={`pp ${i % 2 ? 'flip' : ''}`} key={p.title} data-reveal>
+        <article className={`pp ${i % 2 ? 'flip' : ''}`} key={p.title} id={p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')} data-reveal>
           <div className="pp-img"><img src={p.img} alt={`${p.title} by Tayyab Construction Company`} loading="lazy" /></div>
           <div className="pp-copy"><span className="bn">{String(i + 1).padStart(2, '0')} — {p.cat}</span><h2>{p.title}</h2><p>{p.text}</p></div>
         </article>

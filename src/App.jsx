@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import { ScrollTrigger } from './components/hooks';
+import { ScrollBar, Cursor, useFx } from './components/Fx';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import ServiceDetail, { ServicesIndex } from './pages/Services';
@@ -13,9 +14,9 @@ function Scroller() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0);
-    const t = setTimeout(() => ScrollTrigger.refresh(), 250);
+    const t = setTimeout(() => { ScrollTrigger.refresh(); if (hash) { const el = document.getElementById(decodeURIComponent(hash.slice(1))); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 350);
     return () => clearTimeout(t);
-  }, [pathname]);
+  }, [pathname, hash]);
   // layout shifts (webfont, lazy images, route content) move pinned sections: re-measure
   useEffect(() => {
     let timer;
@@ -31,8 +32,11 @@ function Scroller() {
 
 export default function App() {
   const { pathname } = useLocation();
+  useFx();
   return (
     <>
+      <ScrollBar />
+      <Cursor />
       <a className="skip" href="#main">Skip to content</a>
       <Header />
       <Scroller />
