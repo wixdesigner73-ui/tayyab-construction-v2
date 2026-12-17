@@ -2,10 +2,10 @@ import raw from './services.json';
 
 export const SITE = {
   name: 'Tayyab Construction Company',
-  url: 'https://tayyabconstructioncompany.com',
+  url: BASE,
   phone: '+92 321 8889004',
   phoneHref: 'tel:+923218889004',
-  whatsapp: 'https://wa.me/923218889004?text=' + encodeURIComponent('Hello Tayyab Construction, I would like to discuss a project.'),
+  whatsapp: 'https://api.whatsapp.com/send?phone=923218889004&text=' + encodeURIComponent('Hello Tayyab Construction, I would like to discuss a project.'),
   email: 'info@tayyabconstruction.com',
   locations: 'Lahore, Islamabad, Pakistan',
   year: new Date().getFullYear(),
@@ -74,7 +74,7 @@ imgBySlug['foundation-works'] = 'trench-1.webp';
 imgBySlug['technical-and-finishing-services'] = 'blueprint.webp';
 imgBySlug['map-drawing-services'] = 'project-map.webp';
 
-import { NAME_FIX as nameFix } from './meta.mjs';
+import { NAME_FIX as nameFix, BASE } from './meta.mjs';
 export const SERVICES = raw.map((s) => {
   const slug = s.path.split('/').filter(Boolean).pop();
   return { ...s, name: nameFix[slug] || s.name, slug, image: IMG(imgBySlug[slug] || 'crane.webp') };

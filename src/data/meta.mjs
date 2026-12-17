@@ -1,4 +1,7 @@
-export const BASE = 'https://tayyabconstructioncompany.com';
+// Public address the site is served from. Set VITE_SITE_URL (no trailing slash) in the deploy workflow;
+// switch it to the custom domain once DNS points at the site.
+const ENV = import.meta.env || (typeof process !== 'undefined' ? process.env : {});
+export const BASE = (ENV.VITE_SITE_URL || 'https://tayyabconstructioncompany.com').replace(/\/$/, '');
 export const BRAND = 'Tayyab Construction Company';
 export const PAGES = {
   '/': { title: 'Tayyab Construction Company | Construction Company in Pakistan', desc: 'Tayyab Construction Company delivers professionally planned residential, commercial, industrial and agricultural construction across Pakistan, with 20+ years of experience.' },

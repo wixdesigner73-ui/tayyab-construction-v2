@@ -50,21 +50,21 @@ export default function QuoteForm({ compact = false }) {
   const field = (k, label, inputProps = {}, children = null) => (
     <label className={`f ${err[k] ? 'bad' : ''}`} key={k}>
       <span>{label}</span>
-      {children || <input value={v[k]} onChange={set(k)} aria-invalid={!!err[k]} aria-describedby={err[k] ? `e-${k}` : undefined} {...inputProps} />}
+      {children || <input name={k} value={v[k]} onChange={set(k)} aria-invalid={!!err[k]} aria-describedby={err[k] ? `e-${k}` : undefined} {...inputProps} />}
       {err[k] && <em id={`e-${k}`} role="alert">{err[k]}</em>}
     </label>
   );
   return (
-    <form className={`qf ${compact ? 'compact' : ''}`} onSubmit={submit} noValidate>
+    <form className={`qf ${compact ? 'compact' : ''}`} onSubmit={submit} noValidate action={ENDPOINT || `mailto:${SITE.email}`} method="post" encType={ENDPOINT ? undefined : 'text/plain'}>
       <div className="qf-row">
         {field('name', 'Full name', { type: 'text', autoComplete: 'name' })}
         {field('phone', 'Phone', { type: 'tel', autoComplete: 'tel' })}
       </div>
       <div className="qf-row">
         {field('email', 'Email', { type: 'email', autoComplete: 'email' })}
-        {field('service', 'Service required', {}, <select value={v.service} onChange={set('service')}>{OPTIONS.map((o) => <option key={o}>{o}</option>)}</select>)}
+        {field('service', 'Service required', {}, <select name="service" value={v.service} onChange={set('service')}>{OPTIONS.map((o) => <option key={o}>{o}</option>)}</select>)}
       </div>
-      {field('message', 'Project details', {}, <textarea rows={compact ? 4 : 6} value={v.message} onChange={set('message')} aria-invalid={!!err.message} aria-describedby={err.message ? 'e-message' : undefined} placeholder="Location, size, drawings available, timeline…" />)}
+      {field('message', 'Project details', {}, <textarea name="message" rows={compact ? 4 : 6} value={v.message} onChange={set('message')} aria-invalid={!!err.message} aria-describedby={err.message ? 'e-message' : undefined} placeholder="Location, size, drawings available, timeline…" />)}
       {state === 'fail' && <p className="qf-fail" role="alert">Something went wrong sending your request. Please call {SITE.phone} or email {SITE.email}.</p>}
       <button className="btn btn-accent btn-lg" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Request Consultation'}</button>
     </form>

@@ -18,7 +18,9 @@ export function useReveals(dep) {
 }
 
 export function useCountUp(target, active, dur = 1600) {
-  const [v, setV] = useState(0);
+  // renders the real number in the server HTML; the count-up animation is a client-side enhancement
+  const [v, setV] = useState(target);
+  useEffect(() => { if (!reducedMotion()) setV(0); }, []);
   useEffect(() => {
     if (!active) return;
     if (reducedMotion()) { setV(target); return; }

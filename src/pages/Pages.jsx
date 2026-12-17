@@ -119,7 +119,7 @@ export function Blogs() {
         <Pic src={IMG('tameer.webp')} alt="Tameer construction guide cover" loading="lazy" />
         <div><p className="eyebrow"><span className="dot" />Your construction guide</p><h2>Tameer — Bunyad Se Takmeel Tak</h2>
           <p>A practical construction guide for homeowners, investors, and beginners. Learn the complete home-building process, avoid expensive mistakes, manage budgets effectively, and make informed construction decisions from foundation to final finishing.</p>
-          <a className="link-arrow" href="https://tayyabconstructioncompany.com/product/tameer-a-step-by-step-guide-for-building-your-dream-home/" target="_blank" rel="noopener noreferrer">View the guide <Arrow /></a></div>
+          <Link className="link-arrow" to="/contact-us/">Ask about the guide <Arrow /></Link></div>
       </article>
     </div></section>
   </>);

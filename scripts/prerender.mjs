@@ -83,7 +83,7 @@ files['sitemap-blogs.xml'] = urlset(KINDS.blogs);
 files['sitemap-images.xml'] = `${head}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${KINDS.images.map((e) => `  <url><loc>${esc(e.loc)}</loc>\n${e.imgs.map((i) => `    <image:image><image:loc>${esc(BASE + i.src)}</image:loc>${i.alt ? `<image:title>${esc(i.alt)}</image:title><image:caption>${esc(i.alt)}</image:caption>` : ''}</image:image>`).join('\n')}\n  </url>`).join('\n')}\n</urlset>\n`;
 files['sitemap_index.xml'] = `${head}<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(files).map((f) => `  <sitemap><loc>${BASE}/${f}</loc><lastmod>${today}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`;
 for (const [f, c] of Object.entries(files)) fs.writeFileSync(path.join('dist', f), c);
-fs.writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ${BASE}/sitemap_index.xml\n`);
+fs.writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nDisallow: ${basePath}/404.html\n\nSitemap: ${BASE}/sitemap_index.xml\n`);
 
 fs.rmSync('dist-ssr', { recursive: true, force: true });
 console.log('prerendered', n, 'routes | avg', Math.round(bytes / n / 1024), 'KB | sitemaps:', Object.keys(files).join(', '));

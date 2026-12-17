@@ -29,6 +29,8 @@ export default function Header() {
   const cls = ({ isActive }) => (isActive ? 'active' : '');
   return (
     <header className={`hdr ${open ? 'open' : ''} ${shut ? 'shut' : ''}`}>
+      {/* CSS-only menu toggle: works with JavaScript disabled */}
+      <input type="checkbox" id="nav-toggle" className="nav-chk" checked={open} onChange={(e) => setOpen(e.target.checked)} aria-label="Toggle navigation menu" />
       <div className="hdr-in">
         <Logo light />
         <nav className="nav" aria-label="Primary" onMouseLeave={() => setShut(false)}>
@@ -64,14 +66,14 @@ export default function Header() {
           </div>
           <NavLink to="/blogs/" className={cls}>Blog</NavLink>
           <div className="nav-item has-sub" onMouseEnter={() => setShut(false)}>
-            <a href="#pages" onClick={(e) => e.preventDefault()} className={PAGES_MENU.some((m) => m.to === pathname) ? 'active' : ''}>Pages<Chevron /></a>
+            <button type="button" aria-haspopup="true" className={PAGES_MENU.some((m) => m.to === pathname) ? 'active' : ''}>Pages<Chevron /></button>
             <div className="sub" role="menu" aria-label="Pages">
               {PAGES_MENU.map((m) => <Link key={m.to} to={m.to} role="menuitem">{m.label}</Link>)}
             </div>
           </div>
         </nav>
         <Link to="/contact-us/" className="btn btn-accent hdr-cta">Contact Us</Link>
-        <button className="burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /><span /></button>
+        <label className="burger" htmlFor="nav-toggle" aria-hidden="true"><span /><span /><span /></label>
       </div>
       <div className="mnav" aria-hidden={!open}>
         <Link to="/" tabIndex={open ? 0 : -1}>Home</Link>

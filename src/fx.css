@@ -259,3 +259,12 @@ img[loading="lazy"].ld { opacity: 1; filter: none; }
 /* contextual internal links inside running text */
 .ilink { color: #2f8418; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(92,200,60,.5); text-underline-offset: 3px; transition: color .25s, text-decoration-color .25s; }
 .ilink:hover { color: var(--navy); text-decoration-color: var(--accent); }
+
+/* no-JS / pure-CSS navigation */
+.nav-chk { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.nav-chk:focus-visible ~ .hdr-in .burger { outline: 3px solid var(--accent); outline-offset: 3px; }
+.burger { cursor: pointer; }
+.nav-chk:checked ~ .hdr-in .burger span:nth-child(1) { top: 22px; transform: rotate(45deg); } .nav-chk:checked ~ .hdr-in .burger span:nth-child(2) { opacity: 0; } .nav-chk:checked ~ .hdr-in .burger span:nth-child(3) { top: 22px; transform: rotate(-45deg); }
+.nav-chk:checked ~ .mnav { opacity: 1; visibility: visible; }
+.nav-item > button { display: inline-flex; align-items: center; gap: 6px; padding: 30px 14px; background: none; border: 0; cursor: pointer; font-family: var(--head); font-weight: 700; font-size: 16px; color: #fff; transition: color .2s; }
+.nav-item > button:hover, .nav-item > button.active { color: var(--accent); } .nav-item > button svg { transition: transform .25s; } .nav-item:hover > button svg, .nav-item:focus-within > button svg { transform: rotate(180deg); }

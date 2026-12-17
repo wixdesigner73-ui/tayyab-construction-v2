@@ -13,7 +13,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run build
-        env: { BASE_PATH: /tayyab-construction-v2/ }
+        env: { BASE_PATH: /tayyab-construction-v2/, VITE_SITE_URL: "https://wixdesigner73-ui.github.io/tayyab-construction-v2" }
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:

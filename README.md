@@ -8,7 +8,7 @@ Builtup-style layout (navy / ice-blue / green, Manrope + DM Sans). Page URLs mat
 - **Images**: all WebP, each ≤ 100 KB, served from `public/img`. After adding photos run `node scripts/optimize-images.mjs` (converts, compresses, writes `src/data/img-meta.json`), then add descriptive alt text in `src/data/alt.js`. Use the `Pic` component so alt text and width/height are always present.
 - **Fonts** are self-hosted in `public/fonts`.
 - Contextual internal links are added automatically by `src/components/Linked.jsx` from the service catalogue.
-- Content: `src/data/site.js`, `src/data/services.json`. Site URL: `BASE` in `src/data/meta.mjs`.
+- Content: `src/data/site.js`, `src/data/services.json`. Public URL: set `VITE_SITE_URL` in `.github/workflows/deploy.yml` (canonicals, sitemaps and OG tags use it); change it to the custom domain once DNS is connected. The site works with JavaScript disabled: navigation, the mobile menu, FAQ answers and stats are plain HTML and CSS.
 
 ```
 npm install
