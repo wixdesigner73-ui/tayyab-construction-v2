@@ -105,6 +105,14 @@
     w.addEventListener('mouseup', function () { c.classList.remove('press'); });
   }
   }
+  /* footer accordions: collapsed on phones, always open on desktop (runs immediately, footer is below the fold) */
+  var fa = Array.prototype.slice.call(document.querySelectorAll('.ftr-acc'));
+  if (fa.length && window.matchMedia) {
+    var mq = window.matchMedia('(max-width: 767px)');
+    var sync = function () { fa.forEach(function (a) { a.open = !mq.matches; }); };
+    sync();
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+  }
   var go = function () { if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 300 }); else setTimeout(start, 200); };
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();
