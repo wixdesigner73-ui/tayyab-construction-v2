@@ -29,7 +29,7 @@ for (const f of htmls) {
   const h = fs.readFileSync(f, 'utf8');
   const isUtility = /404\.html$|thank-you\//.test(f);
   // --- no JavaScript
-  for (const m of h.matchAll(/<script\b([^>]*)>/gi)) if (!/type="application\/ld\+json"/i.test(m[1])) fail(f, 'executable <script> found');
+  for (const m of h.matchAll(/<script\b([^>]*)>/gi)) if (!/type="application\/ld\+json"/i.test(m[1]) && !/^\s*src="\/assets\/js\/fx\.js" defer\s*$/i.test(m[1])) fail(f, 'unexpected <script> (only the deferred /assets/js/fx.js animation file is allowed)');
   if (/<link[^>]+modulepreload/i.test(h)) fail(f, 'modulepreload present');
   if (/\son(click|load|error|mouse\w+|key\w+)=/i.test(h)) fail(f, 'inline event handler');
   if (/id="root"/.test(h)) fail(f, 'React root element present');
@@ -79,7 +79,7 @@ for (const f of htmls) {
 }
 // --- images on disk
 for (const f of files.filter((x) => /\.(webp|avif|png)$/.test(x))) if (fs.statSync(f).size > 100 * 1024 && !/favicon/.test(f)) fail(f, `image over 100KB (${(fs.statSync(f).size / 1024).toFixed(0)}KB)`);
-if (files.some((f) => /\.(js|mjs|jsx|map)$/.test(f))) fail(ROOT + '/', 'JavaScript file present: ' + files.filter((f) => /\.(js|mjs|jsx|map)$/.test(f)).map(rel).join(', '));
+if (files.some((f) => /\.(js|mjs|jsx|map)$/.test(f) && !/assets\/js\/fx\.js$/.test(f.split(path.sep).join('/')))) fail(ROOT + '/', 'JavaScript file present: ' + files.filter((f) => /\.(js|mjs|jsx|map)$/.test(f) && !/assets\/js\/fx\.js$/.test(f.split(path.sep).join('/'))).map(rel).join(', '));
 // --- sitemaps / robots
 const robots = fileSet.has('/robots.txt') ? fs.readFileSync(ROOT + '/robots.txt', 'utf8') : '';
 if (!/Sitemap: https:\/\/tayyabconstructioncompany\.com\/sitemap_index\.xml/.test(robots)) fail(ROOT + '/robots.txt', 'robots.txt does not reference the sitemap index');
@@ -97,4 +97,4 @@ for (const need of ['/sitemap_index.xml', '/sitemap.xml', '/.htaccess', '/404.ht
 
 console.log(`pages: ${htmls.length}  images: ${imgs}  internal refs checked: ${links}  sitemap URLs: ${sitemapUrls}`);
 if (problems.length) { console.log(`\n${problems.length} PROBLEM(S):`); console.log([...new Set(problems)].slice(0, 60).join('\n')); process.exit(1); }
-console.log('AUDIT PASSED: no scripts, no broken links, SEO tags complete.');
+console.log('AUDIT PASSED: no content scripts (only the animation file), no broken links, SEO tags complete.');
