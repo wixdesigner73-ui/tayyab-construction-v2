@@ -16,4 +16,25 @@ npm run dev
 npm run build      # outputs dist/ (deploy this folder)
 ```
 
-Deploy: GitHub Actions (`.github/workflows/deploy.yml`) builds and publishes to GitHub Pages on every push to `main`. For a custom domain served from the root, remove `BASE_PATH` from that workflow.
+## Deploy to your own server (after cloning)
+
+```
+git clone https://github.com/wixdesigner73-ui/tayyab-construction-v2.git
+cd tayyab-construction-v2
+cp .env.example .env        # set VITE_SITE_URL to the live domain
+npm ci
+npm run build               # -> dist/ (49 fully rendered HTML pages + sitemaps + robots.txt)
+```
+
+Upload the **contents of `dist/`** to the web root of the server (it is plain static HTML/CSS/JS/images, no Node needed on the server).
+
+- Apache / cPanel: `dist/.htaccess` is included (HTTPS, caching, compression, real 404 page).
+- Nginx: see `deploy/nginx.conf`.
+- Netlify / Vercel / Cloudflare Pages: build command `npm run build`, publish directory `dist`, env var `VITE_SITE_URL`.
+- After going live, submit `https://<your-domain>/sitemap_index.xml` in Google Search Console and Bing Webmaster Tools.
+
+Always link to pages with a trailing slash (`/about-us/`); every page is a folder with its own `index.html`, so the server answers 200 with no redirects.
+
+## GitHub Pages
+
+`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main` (it sets `BASE_PATH` and `VITE_SITE_URL` for the project-site address). For a custom domain at the root, remove `BASE_PATH` there and set `VITE_SITE_URL` to the domain.

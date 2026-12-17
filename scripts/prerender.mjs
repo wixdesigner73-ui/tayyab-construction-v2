@@ -69,7 +69,7 @@ for (const [p, m] of Object.entries(routes)) {
 }
 
 // 404 shell: not indexable
-fs.writeFileSync('dist/404.html', tpl.replace('</head>', '<meta name="robots" content="noindex, follow" />\n</head>'));
+{ const nf = render('/__not-found__'); fs.writeFileSync('dist/404.html', tpl.replace(/<title>[\s\S]*?<\/title>/, '<title>Page not found | ' + BRAND + '</title>').replace('</head>', '<meta name="robots" content="noindex, follow" />\n</head>').replace('<div id="root"></div>', () => '<div id="root">' + nf.html + '</div>')); }
 
 // sitemaps
 const head = '<?xml version="1.0" encoding="UTF-8"?>\n';
