@@ -29,7 +29,7 @@ function Hero() {
       <div className="hero">
         <div className="hero-bgw"><div className="hero-bg" data-parallax style={{ backgroundImage: `url(${IMG('hero-house.webp')})` }} /></div>
         <div className="hero-in">
-          <h3 className="eyebrow light" data-reveal>Welcome to Tayyab Construction</h3>
+          <p className="eyebrow light" data-reveal>Welcome to Tayyab Construction</p>
           <h1 data-words><Words text="Building your vision from ground to completion." /></h1>
           <p data-reveal style={{ '--d': '300ms' }}>Tayyab Construction Company delivers professionally planned residential, commercial, industrial and agricultural construction solutions across Pakistan.</p>
           <div className="hero-btns" data-reveal style={{ '--d': '450ms' }}>
@@ -54,7 +54,7 @@ function About() {
           <div className="about-badge"><b>20+</b><span>Years of experience</span></div>
         </div>
         <div className="about-h-copy">
-          <h3 className="eyebrow" data-reveal>About Us</h3>
+          <p className="eyebrow" data-reveal>About Us</p>
           <h2 className="rv" data-words><Words text="Reliable construction that lasts a lifetime" /></h2>
           <p data-reveal>Tayyab Construction Company is a Pakistan-based firm delivering structured, reliable building solutions. Each project is approached with a clear focus on functionality, durability and long-term performance, so every structure aligns with client expectations and local conditions.</p>
           <div className="soft-box" data-reveal>

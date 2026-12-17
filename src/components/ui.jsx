@@ -48,7 +48,7 @@ export function Arrow() {
 export function SecHead({ eyebrow, title, text, center = false, children }) {
   return (
     <div className={`sec-head ${center ? 'center' : ''}`}>
-      {eyebrow && <h3 className="eyebrow" data-reveal>{eyebrow}</h3>}
+      {eyebrow && <p className="eyebrow" data-reveal>{eyebrow}</p>}
       <h2 className="rv" data-words><Words text={title} /></h2>
       {text && <p className="lead" data-reveal>{text}</p>}
       {children}
@@ -65,7 +65,7 @@ export function PageHero({ title, intro, image, children, crumbs = [] }) {
           <h1 data-words className="rv"><Words text={title} /></h1>
           {crumbs.length > 0 && (
             <nav className="crumbs" aria-label="Breadcrumb">
-              {crumbs.map((c, i) => <span key={i}>{c.to ? <Link to={c.to}>{c.label}</Link> : c.label}</span>)}
+              <ol>{crumbs.map((c, i) => <li key={i} aria-current={c.to ? undefined : "page"}>{c.to ? <Link to={c.to}>{c.label}</Link> : c.label}</li>)}</ol>
             </nav>
           )}
           {intro && <p className="lead" data-reveal>{intro}</p>}

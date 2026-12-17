@@ -1,10 +1,11 @@
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import NotFound from './NotFound';
 import Seo, { orgLd } from '../components/Seo';
 import { PageHero, CTA, Arrow, Accordion, Stat, Words } from '../components/ui';
 import QuoteForm from '../components/QuoteForm';
 import { useReveals } from '../components/hooks';
 import { SITE, STATS, PROJECTS, FAQS, PRINCIPLES, STAGES4, QUALITY_POINTS, TICKER, GALLERY, IMG, categories } from '../data/site';
-import { PAGES, BASE } from '../data/meta.mjs';
+import { PAGES, BASE, PROJECT_FACETS } from '../data/meta.mjs';
 
 const crumbs = (l) => [{ label: 'Home', to: '/' }, { label: l }];
 
@@ -38,16 +39,27 @@ export function About() {
 }
 
 export function Projects() {
-  useReveals('projects'); const m = PAGES['/projects/'];
+  const { slug } = useParams();
+  const facet = PROJECT_FACETS.find((f) => f.slug === slug);
+  const list = facet ? PROJECTS.filter((p) => p.cat === facet.cat) : PROJECTS;
+  const path = facet ? `/projects/category/${facet.slug}/` : '/projects/';
+  useReveals(path); const m = PAGES[path];
+  if (slug && !facet) return <NotFound />;
   return (<>
-    <Seo {...m} path="/projects/" jsonLd={orgLd} />
-    <PageHero eyebrow="Selected work" title="Projects" image={IMG('project-villa.webp')} crumbs={crumbs('Projects')}
-      intro="A selection of work from Tayyab Construction Company's portfolio. More projects are being added as they are documented." />
+    <Seo {...m} path={path} jsonLd={orgLd} />
+    <PageHero title={facet ? `${facet.label} Projects` : 'Projects'} image={IMG('project-villa.webp')} crumbs={facet ? [{ label: 'Home', to: '/' }, { label: 'Projects', to: '/projects/' }, { label: facet.label }] : crumbs('Projects')}
+      intro={facet ? `${list.length} ${facet.label.toLowerCase()} ${list.length === 1 ? 'project' : 'projects'} from Tayyab Construction Company's portfolio.` : "A selection of work from Tayyab Construction Company's portfolio. More projects are being added as they are documented."} />
     <section className="proj-page"><div className="wrap">
-      {PROJECTS.map((p, i) => (
+      <nav className="facets" aria-label="Filter projects by category">
+        <ul>
+          <li><Link to="/projects/" aria-current={facet ? undefined : 'page'}>All projects <b>{PROJECTS.length}</b></Link></li>
+          {PROJECT_FACETS.map((f) => <li key={f.slug}><Link to={`/projects/category/${f.slug}/`} aria-current={facet && facet.slug === f.slug ? 'page' : undefined}>{f.label} <b>{PROJECTS.filter((p) => p.cat === f.cat).length}</b></Link></li>)}
+        </ul>
+      </nav>
+      {list.map((p, i) => (
         <article className={`pp ${i % 2 ? 'flip' : ''}`} key={p.title} id={p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')} data-reveal>
           <div className="pp-img"><img data-zoom src={p.img} alt={`${p.title} by Tayyab Construction Company`} loading="lazy" /></div>
-          <div className="pp-copy"><span className="bn">{String(i + 1).padStart(2, '0')} — {p.cat}</span><h2>{p.title}</h2><p>{p.text}</p></div>
+          <div className="pp-copy"><p className="bn">{String(i + 1).padStart(2, '0')} — {p.cat}</p><h2>{p.title}</h2><p>{p.text}</p></div>
         </article>
       ))}
     </div></section>

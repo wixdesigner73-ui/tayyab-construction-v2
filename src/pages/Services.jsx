@@ -125,7 +125,7 @@ export default function ServiceDetail() {
         <div className="wrap sd-layout">
           <aside className="sd-side">
             <div className="side-list" data-slide="left">
-              <h3>{top ? short(top.name) : 'Services'}</h3>
+              <h2>{top ? short(top.name) : 'Services'}</h2>
               <ul>
                 {sideList.map((x) => (
                   <li key={x.path}><Link to={x.path} className={x.path === s.path ? 'on' : ''}>{x.name}<Arrow /></Link></li>
@@ -134,7 +134,7 @@ export default function ServiceDetail() {
             </div>
             <div className="side-cta" data-reveal>
               <span className="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" /></svg></span>
-              <h3>Discuss your project</h3>
+              <h2>Discuss your project</h2>
               <p>Share drawings, a site location or a rough brief. The team will respond with next steps.</p>
               <a className="side-phone" href={SITE.phoneHref}>{SITE.phone}</a>
               <a className="side-mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
@@ -190,7 +190,7 @@ export default function ServiceDetail() {
       <section className="sec faq-s">
         <div className="wrap faq-s-grid">
           <div className="faq-s-copy">
-            <h3 className="eyebrow" data-reveal>FAQs</h3>
+            <p className="eyebrow" data-reveal>FAQs</p>
             <h2 className="rv" data-words><Words text="Questions about this service?" /></h2>
             <p data-reveal>Can't find what you need? Call or message the team and we will help you plan the next step.</p>
             <Link to="/contact-us/" className="btn btn-accent" data-reveal>Ask the team<CircleArrow /></Link>

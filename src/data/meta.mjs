@@ -13,3 +13,11 @@ export const PAGES = {
   '/terms-and-conditions/': { title: 'Terms and Conditions | Tayyab Construction Company', desc: 'Terms governing the use of the Tayyab Construction Company website.' },
   '/license-and-certificates/': { title: 'License and Certificates | Tayyab Construction Company', desc: 'Licenses and certificates of Tayyab Construction Company.' },
 };
+
+// Faceted navigation for the Projects page: every facet is its own crawlable, pre-rendered URL.
+export const PROJECT_FACETS = [
+  { slug: 'residential', label: 'Residential', cat: 'Residential' },
+  { slug: 'warehouse-storage', label: 'Warehouse & Storage', cat: 'Warehouse & Storage' },
+  { slug: 'architectural-planning', label: 'Architectural Planning', cat: 'Architectural Planning' },
+];
+for (const f of PROJECT_FACETS) PAGES[`/projects/category/${f.slug}/`] = { title: `${f.label} Projects | ${BRAND}`, desc: `${f.label} projects by Tayyab Construction Company, a construction company in Lahore and Islamabad, Pakistan.` };

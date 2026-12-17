@@ -47,7 +47,7 @@ export default function Header() {
                 <div className="mega-feat" style={{ '--i': 7 }}>
                   <img src={IMG('crane.webp')} alt="" />
                   <div className="mf-body">
-                    <h4>Not sure where to start?</h4>
+                    <p className="mf-t">Not sure where to start?</p>
                     <p>Tell us about your plot and plans. We will guide you.</p>
                     <Link to="/contact-us/" className="btn btn-accent" role="menuitem">Get a Free Quote</Link>
                     <a className="mf-tel" href={SITE.phoneHref}>{SITE.phone}</a>

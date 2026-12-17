@@ -166,10 +166,10 @@ button { font: inherit; cursor: pointer; background: none; border: 0; padding: 0
 /* footer */
 .ftr { background: var(--navy); color: rgba(255,255,255,.72); padding-top: 70px; border-radius: var(--r) var(--r) 0 0; }
 .ftr-contact { display: grid; grid-template-columns: 1fr 1fr auto; gap: 30px; align-items: center; padding-bottom: 50px; border-bottom: 1px solid var(--line2); }
-.ftr-ci { display: flex; align-items: center; gap: 18px; } .ftr .ico { background: var(--accent); color: var(--navy); } .ftr-ci h3 { color: #fff; font-size: 18px; margin-bottom: 2px; } .ftr-ci a { color: rgba(255,255,255,.8); } .ftr-ci a:hover { color: var(--accent); }
+.ftr-ci { display: flex; align-items: center; gap: 18px; } .ftr .ico { background: var(--accent); color: var(--navy); } .ftr-ci .ftr-t { margin: 0 0 2px; font-family: var(--head); font-weight: 700; color: #fff; font-size: 18px; margin-bottom: 2px; } .ftr-ci a { color: rgba(255,255,255,.8); } .ftr-ci a:hover { color: var(--accent); }
 .ftr .btn-accent:hover { background: #fff; color: var(--navy); }
 .ftr-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.1fr; gap: 50px; padding: 60px 0; }
-.ftr-brand p { margin-top: 20px; max-width: 38ch; font-size: 15px; } .ftr h4 { color: #fff; font-size: 19px; margin-bottom: 20px; }
+.ftr-brand p { margin-top: 20px; max-width: 38ch; font-size: 15px; } .ftr h2 { color: #fff; font-size: 19px; margin-bottom: 20px; }
 .ftr li { padding: 5px 0; font-size: 15px; } .ftr li a:hover { color: var(--accent); }
 .ftr .logo-mark { background: rgba(255,255,255,.08); border: 1px solid var(--line2); } .ftr .logo-word { color: #fff; } .ftr .logo-word small { color: rgba(255,255,255,.6); }
 .ftr-bot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid var(--line2); padding: 26px 0; font-size: 14px; } .ftr-legal { display: flex; gap: 24px; flex-wrap: wrap; } .ftr-legal a:hover { color: var(--accent); }
@@ -180,7 +180,7 @@ button { font: inherit; cursor: pointer; background: none; border: 0; padding: 0
 .phero-box::before { content: ''; position: absolute; inset: 0; background: rgba(18,34,59,.72); }
 .phero-in { position: relative; max-width: 900px; margin-inline: auto; }
 .phero h1 { color: #fff; font-size: clamp(34px, 5vw, 64px); margin-bottom: 16px; } .phero h1.rv { margin-bottom: 16px; }
-.crumbs { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; font-family: var(--head); font-weight: 600; color: rgba(255,255,255,.85); } .crumbs span + span::before { content: '/'; margin: 0 10px; color: var(--accent); } .crumbs a:hover { color: var(--accent); }
+.crumbs { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; font-family: var(--head); font-weight: 600; color: rgba(255,255,255,.85); } .crumbs ol { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; } .crumbs li + li::before { content: '/'; margin: 0 10px; color: var(--accent); } .crumbs a:hover { color: var(--accent); }
 .phero .lead { color: rgba(255,255,255,.82); margin: 22px auto 0; }
 .phero-actions { display: flex; gap: 16px; justify-content: center; margin-top: 28px; flex-wrap: wrap; } .phero .btn-ghost { border-color: rgba(255,255,255,.6); color: #fff; } .phero .btn-ghost:hover { background: #fff; color: var(--navy); }
 

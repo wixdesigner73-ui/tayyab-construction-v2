@@ -49,6 +49,7 @@ export default function App() {
           <Route path="/our-services/" element={<ServicesIndex />} />
           {SERVICES.filter((s) => s.path !== '/our-services/').map((s) => <Route key={s.path} path={s.path} element={<ServiceDetail />} />)}
           <Route path="/projects/" element={<Projects />} />
+          <Route path="/projects/category/:slug/" element={<Projects />} />
           <Route path="/careers/" element={<Careers />} />
           <Route path="/contact-us/" element={<Contact />} />
           <Route path="/blogs/" element={<Blogs />} />
