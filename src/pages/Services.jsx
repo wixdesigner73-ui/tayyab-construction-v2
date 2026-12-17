@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import Seo, { orgLd } from '../components/Seo';
-import { PageHero, CTA, Arrow } from '../components/ui';
+import { PageHero, CTA, Arrow, Words } from '../components/ui';
 import { useReveals } from '../components/hooks';
 import { SERVICES, serviceByPath, childrenOf, CATEGORY_ORDER, STAGES4, QUALITY_POINTS, GALLERY, IMG } from '../data/site';
 import { PAGES, BASE, BRAND } from '../data/meta.mjs';
@@ -88,7 +88,7 @@ export default function ServiceDetail() {
       <section className="sd-main">
         <div className="wrap sd-grid">
           <div className="sd-article">
-            <div className="sd-figure" data-reveal><img src={s.image} alt={`${s.name} by Tayyab Construction Company`} loading="lazy" /></div>
+            <div className="sd-figure" data-reveal><img data-zoom src={s.image} alt={`${s.name} by Tayyab Construction Company`} loading="lazy" /></div>
             {editorial.map((b, i) => (
               <div className="sd-block" key={i} data-reveal>
                 {b.h && <h2>{b.h}</h2>}
@@ -111,7 +111,7 @@ export default function ServiceDetail() {
       {scope.length > 0 && (
         <section className="sd-scope sec soft">
           <div className="wrap">
-            <div className="sec-head"><p className="eyebrow"><span className="dot" />Scope of work</p><h2 data-reveal className="rv">What this service covers</h2></div>
+            <div className="sec-head"><p className="eyebrow"><span className="dot" />Scope of work</p><h2 data-words className="rv"><Words text="What this service covers" /></h2></div>
             <ul className="scope-grid">
               {scope.map((b, i) => <li key={b.h} data-reveal style={{ '--d': `${(i % 4) * 70}ms` }}><span className="bn">{String(i + 1).padStart(2, '0')}</span><h3>{b.h}</h3><p>{b.ps[0]}</p></li>)}
             </ul>
@@ -121,7 +121,7 @@ export default function ServiceDetail() {
 
       <section className="sd-process">
         <div className="wrap">
-          <div className="sec-head"><p className="eyebrow"><span className="dot" />Planning and execution</p><h2 data-reveal className="rv">Four stages, one point of contact</h2></div>
+          <div className="sec-head"><p className="eyebrow"><span className="dot" />Planning and execution</p><h2 data-words className="rv"><Words text="Four stages, one point of contact" /></h2></div>
           <ol className="proc-grid dark">
             {STAGES4.map((st, i) => <li key={st.t} data-reveal style={{ '--d': `${i * 80}ms` }}><span className="pn">{st.n}</span><h3>{st.t}</h3><p>{st.d}</p></li>)}
           </ol>
@@ -132,10 +132,10 @@ export default function ServiceDetail() {
         <div className="wrap sd-q-grid">
           <div>
             <p className="eyebrow"><span className="dot" />Quality and technical standards</p>
-            <h2 data-reveal className="rv">Quality checked before every stage.</h2>
+            <h2 data-words className="rv"><Words text="Quality checked before every stage." /></h2>
             <ul className="ticks" data-reveal>{QUALITY_POINTS.map((q) => <li key={q}>{q}</li>)}</ul>
           </div>
-          <div className="sd-photos">{photos.map((g) => <figure key={g.src} data-reveal><img src={g.src} alt={g.alt} loading="lazy" /></figure>)}</div>
+          <div className="sd-photos">{photos.map((g) => <figure key={g.src} data-reveal><img data-zoom src={g.src} alt={g.alt} loading="lazy" /></figure>)}</div>
         </div>
       </section>
 
@@ -143,7 +143,7 @@ export default function ServiceDetail() {
         <div className="wrap">
           <div className="sec-head"><p className="eyebrow"><span className="dot" />Related services</p><h2 data-reveal className="rv">{kids.length ? `${s.name.replace(/ Services$/, '')} services` : 'Related services'}</h2></div>
           <ul className="rel-grid">
-            {siblings.map((k) => <li key={k.path} data-reveal><Link to={k.path}><div className="rel-img"><img src={k.image} alt="" loading="lazy" /></div><h3>{k.name}</h3><Arrow /></Link></li>)}
+            {siblings.map((k) => <li key={k.path} data-reveal><Link to={k.path}><div className="rel-img"><img data-zoom src={k.image} alt="" loading="lazy" /></div><h3>{k.name}</h3><Arrow /></Link></li>)}
           </ul>
         </div>
       </section>

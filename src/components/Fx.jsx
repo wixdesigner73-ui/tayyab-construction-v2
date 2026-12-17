@@ -37,9 +37,17 @@ export function Cursor() {
 // scroll-driven effects: image parallax, image zoom-reveal, magnetic buttons
 export function useFx() {
   const { pathname } = useLocation();
+  // lazy-loaded images fade in once they have actually loaded
+  useEffect(() => {
+    const on = (e) => { if (e.target && e.target.tagName === 'IMG') e.target.classList.add('ld'); };
+    document.addEventListener('load', on, true);
+    return () => document.removeEventListener('load', on, true);
+  }, []);
+  useEffect(() => { requestAnimationFrame(() => document.querySelectorAll('img').forEach((i) => { if (i.complete && i.naturalWidth) i.classList.add('ld'); })); }, [pathname]);
   useEffect(() => {
     if (reducedMotion()) return;
     const ctx = gsap.context(() => {
+      document.querySelectorAll('.phero-box').forEach((el) => gsap.fromTo(el, { backgroundPositionY: '30%' }, { backgroundPositionY: '70%', ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } }));
       document.querySelectorAll('[data-parallax]').forEach((el) => {
         gsap.fromTo(el, { yPercent: -7, scale: 1.14 }, { yPercent: 7, scale: 1.14, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
       });

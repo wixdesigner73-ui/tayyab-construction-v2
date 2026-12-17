@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Seo, { orgLd } from '../components/Seo';
-import { PageHero, CTA, Arrow, Accordion, Stat } from '../components/ui';
+import { PageHero, CTA, Arrow, Accordion, Stat, Words } from '../components/ui';
 import QuoteForm from '../components/QuoteForm';
 import { useReveals } from '../components/hooks';
 import { SITE, STATS, PROJECTS, FAQS, PRINCIPLES, STAGES4, QUALITY_POINTS, TICKER, GALLERY, IMG, categories } from '../data/site';
@@ -21,17 +21,17 @@ export function About() {
         <p data-reveal>Execution on site follows a disciplined and methodical process. Skilled labour, experienced supervisors, and structured workflows allow consistent progress while maintaining strict quality control. Every phase is monitored closely so timelines are met without compromising workmanship, and safety protocols and industry standards remain a constant priority.</p>
         <p data-reveal>Client collaboration is central to the approach. Transparent communication channels, regular updates and milestones aligned with client requirements mean expectations are managed effectively and adjustments can be made proactively.</p>
       </div>
-      <figure className="about-fig" data-reveal><img src={IMG('site-foundation.webp')} alt="Tayyab Construction supervisor inspecting foundation reinforcement" loading="lazy" /></figure>
+      <figure className="about-fig" data-slide="right"><img data-zoom src={IMG('site-foundation.webp')} alt="Tayyab Construction supervisor inspecting foundation reinforcement" loading="lazy" /></figure>
     </div></section>
     <section className="stats"><div className="wrap stats-grid">{STATS.map((s) => <Stat key={s.label} {...s} />)}</div></section>
     <section className="sec soft"><div className="wrap">
-      <div className="sec-head"><p className="eyebrow"><span className="dot" />How we work</p><h2 data-reveal className="rv">Principles We Build By</h2></div>
+      <div className="sec-head"><p className="eyebrow"><span className="dot" />How we work</p><h2 data-words className="rv"><Words text="Principles We Build By" /></h2></div>
       <div className="q-grid">{PRINCIPLES.map((p, i) => <blockquote key={p.t} data-reveal style={{ '--d': `${i * 90}ms` }}><p>{p.t}</p><footer>{p.d}</footer></blockquote>)}</div>
     </div></section>
     <section className="sd-quality"><div className="wrap sd-q-grid">
-      <div><p className="eyebrow"><span className="dot" />Why choose us</p><h2 data-reveal className="rv">Why Choose Tayyab Construction Company</h2>
+      <div><p className="eyebrow"><span className="dot" />Why choose us</p><h2 data-words className="rv"><Words text="Why Choose Tayyab Construction Company" /></h2>
         <ul className="ticks" data-reveal><li>Experienced construction team</li><li>Planned project execution</li><li>Quality materials and workmanship</li><li>Reliable project delivery</li></ul></div>
-      <div className="sd-photos">{GALLERY.slice(2, 5).map((g) => <figure key={g.src} data-reveal><img src={g.src} alt={g.alt} loading="lazy" /></figure>)}</div>
+      <div className="sd-photos">{GALLERY.slice(2, 5).map((g) => <figure key={g.src} data-reveal><img data-zoom src={g.src} alt={g.alt} loading="lazy" /></figure>)}</div>
     </div></section>
     <CTA />
   </>);
@@ -46,7 +46,7 @@ export function Projects() {
     <section className="proj-page"><div className="wrap">
       {PROJECTS.map((p, i) => (
         <article className={`pp ${i % 2 ? 'flip' : ''}`} key={p.title} id={p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')} data-reveal>
-          <div className="pp-img"><img src={p.img} alt={`${p.title} by Tayyab Construction Company`} loading="lazy" /></div>
+          <div className="pp-img"><img data-zoom src={p.img} alt={`${p.title} by Tayyab Construction Company`} loading="lazy" /></div>
           <div className="pp-copy"><span className="bn">{String(i + 1).padStart(2, '0')} — {p.cat}</span><h2>{p.title}</h2><p>{p.text}</p></div>
         </article>
       ))}
@@ -63,7 +63,7 @@ export function Careers() {
       intro="Tayyab Construction Company works with skilled labour, experienced supervisors and structured workflows. If you work in construction, engineering, architecture or site management, we would like to hear from you." />
     <section className="careers"><div className="wrap career-grid">
       <div>
-        <h2 data-reveal className="rv">Send us your CV</h2>
+        <h2 data-words className="rv"><Words text="Send us your CV" /></h2>
         <p data-reveal>We do not currently list individual openings on the website. Introduce yourself with your experience and the role you are looking for, and the team will keep your details on file.</p>
         <ul className="ticks" data-reveal>{['Site engineers and supervisors', 'Architects and draftspersons', 'Quantity surveying and estimation', 'Skilled trades and site labour'].map((x) => <li key={x}>{x}</li>)}</ul>
         <a className="btn btn-accent" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Career enquiry')}`} data-reveal>Email your CV</a>
@@ -118,7 +118,7 @@ export function Faqs() {
   return (<>
     <Seo {...m} path="/faqs/" jsonLd={[orgLd, ld]} />
     <PageHero eyebrow="Common questions" title="Frequently Asked Questions" image={IMG('blueprint.webp')} crumbs={crumbs('FAQs')} />
-    <section className="faq"><div className="wrap faq-grid"><div><h2 data-reveal className="rv">Common Questions</h2></div><Accordion items={FAQS} /></div></section>
+    <section className="faq"><div className="wrap faq-grid"><div><h2 data-words className="rv"><Words text="Common Questions" /></h2></div><Accordion items={FAQS} /></div></section>
     <CTA />
   </>);
 }

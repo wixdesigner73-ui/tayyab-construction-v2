@@ -135,3 +135,12 @@
 .phero-box { padding: 210px 20px 120px; }
 .nf { background: var(--navy); padding-top: 150px; margin: 10px 20px 0; border-radius: var(--r); color: rgba(255,255,255,.8); } .nf h1 { color: #fff; } .nf .eyebrow { color: var(--accent); }
 @media (max-width: 767px) { .phero-box { padding: 150px 16px 80px; } .nf { margin: 10px 10px 0; } }
+
+/* lazy images fade + gentle un-blur as they load */
+img[loading="lazy"] { opacity: 0; filter: blur(8px); transition: opacity .9s var(--ease), filter 1s var(--ease); }
+img[loading="lazy"].ld { opacity: 1; filter: none; }
+.sd-figure, .about-fig, .pp-img, .sd-photos figure, .rel-img { overflow: hidden; border-radius: 30px; }
+.sd-photos figure { border-radius: 24px; }
+.phero-box { background-size: cover; }
+.pp-copy, .about-copy { transition: none; }
+@media (prefers-reduced-motion: reduce) { img[loading="lazy"] { opacity: 1; filter: none; transition: none; } }
