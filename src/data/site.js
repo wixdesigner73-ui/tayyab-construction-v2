@@ -5,6 +5,7 @@ export const SITE = {
   url: 'https://tayyabconstructioncompany.com',
   phone: '+92 321 8889004',
   phoneHref: 'tel:+923218889004',
+  whatsapp: 'https://wa.me/923218889004?text=' + encodeURIComponent('Hello Tayyab Construction, I would like to discuss a project.'),
   email: 'info@tayyabconstruction.com',
   locations: 'Lahore, Islamabad, Pakistan',
   year: new Date().getFullYear(),

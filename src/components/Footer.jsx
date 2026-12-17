@@ -37,6 +37,7 @@ export default function Footer() {
             <h4>Contact Us</h4>
             <ul>
               <li><a href={SITE.phoneHref}>{SITE.phone}</a></li>
+              <li><a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp us</a></li>
               <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
               <li>{SITE.locations}</li>
             </ul>

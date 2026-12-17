@@ -233,3 +233,14 @@ img[loading="lazy"].ld { opacity: 1; filter: none; }
 @media (max-width: 1100px) { .mega { display: none; } }
 .mega-feat::after { content:""; position:absolute; inset:0; background: linear-gradient(to top, rgba(18,34,59,.95) 25%, rgba(18,34,59,.35)); } .mf-body { z-index: 1; } .mega-feat img { opacity: .6; }
 .hero::before { background: linear-gradient(rgba(10,20,36,.62), rgba(10,20,36,.55) 60%, rgba(10,20,36,.7)); } .hero-bg { background-position: center 60%; }
+
+/* WhatsApp button */
+.wa-fab { position: fixed; right: 22px; bottom: 22px; z-index: 90; display: flex; align-items: center; gap: 0; height: 58px; min-width: 58px; padding: 0 14px; border-radius: 30px; background: #25D366; color: #fff; box-shadow: 0 10px 28px rgba(37,211,102,.45); overflow: hidden; transition: gap .3s, padding .3s, transform .3s; }
+.wa-fab svg { flex: none; }
+.wa-fab span { max-width: 0; opacity: 0; white-space: nowrap; font-weight: 700; font-size: 15px; transition: max-width .35s, opacity .3s; }
+.wa-fab:hover { gap: 10px; padding-right: 22px; transform: translateY(-3px); }
+.wa-fab:hover span { max-width: 120px; opacity: 1; }
+.wa-fab::before { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(37,211,102,.6); animation: waPulse 2.4s infinite; pointer-events: none; }
+@keyframes waPulse { to { box-shadow: 0 0 0 18px rgba(37,211,102,0); } }
+@media (max-width: 767px) { .wa-fab { right: 14px; bottom: 14px; height: 54px; min-width: 54px; } }
+@media (prefers-reduced-motion: reduce) { .wa-fab::before { animation: none; } }
