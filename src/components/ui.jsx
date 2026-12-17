@@ -1,0 +1,87 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useCountUp, useInView, gsap, ScrollTrigger, reducedMotion } from './hooks';
+
+export function Stat({ n, suffix, label }) {
+  const [ref, seen] = useInView();
+  const v = useCountUp(n, seen);
+  return (
+    <div className="stat" ref={ref}>
+      <div className="stat-n">{v}<sup>{suffix}</sup></div>
+      <div className="stat-l">{label}</div>
+    </div>
+  );
+}
+
+export function Accordion({ items }) {
+  const [open, setOpen] = useState(0);
+  return (
+    <div className="acc">
+      {items.map((it, i) => (
+        <div className={`acc-item ${open === i ? 'open' : ''}`} key={it.q}>
+          <h3>
+            <button aria-expanded={open === i} aria-controls={`acc-${i}`} id={`acc-b-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>
+              <span>{it.q}</span><i aria-hidden="true" />
+            </button>
+          </h3>
+          <div className="acc-panel" id={`acc-${i}`} role="region" aria-labelledby={`acc-b-${i}`}>
+            <div><p>{it.a}</p></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function Arrow() {
+  return <svg className="arr" width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.8" /></svg>;
+}
+
+export function SecHead({ eyebrow, title, text, center = false, children }) {
+  return (
+    <div className={`sec-head ${center ? 'center' : ''}`}>
+      {eyebrow && <h3 className="eyebrow" data-reveal>{eyebrow}</h3>}
+      <h2 className="rv" data-reveal>{title}</h2>
+      {text && <p className="lead" data-reveal>{text}</p>}
+      {children}
+    </div>
+  );
+}
+
+// Inner-page banner: rounded image, dark overlay, centred title + breadcrumb
+export function PageHero({ title, intro, image, children, crumbs = [] }) {
+  return (
+    <section className="phero">
+      <div className="phero-box" style={image ? { backgroundImage: `url(${image})` } : undefined}>
+        <div className="phero-in">
+          <h1 data-reveal className="rv">{title}</h1>
+          {crumbs.length > 0 && (
+            <nav className="crumbs" aria-label="Breadcrumb">
+              {crumbs.map((c, i) => <span key={i}>{c.to ? <Link to={c.to}>{c.label}</Link> : c.label}</span>)}
+            </nav>
+          )}
+          {intro && <p className="lead" data-reveal>{intro}</p>}
+          {children}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function CTA({ title = "Let's build something great together!", text = 'Tell us about your construction requirements and let Tayyab Construction Company help you plan your next project.', label = 'Get Free Quote' }) {
+  return (
+    <section className="cta-sec">
+      <div className="wrap">
+        <div className="cta-box">
+          <div className="cta-copy">
+            <h2 className="rv" data-reveal>{title}</h2>
+            <p data-reveal>{text}</p>
+            <Link className="btn btn-accent" to="/contact-us/" data-reveal>{label}<Arrow /></Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export { gsap, ScrollTrigger, reducedMotion };
