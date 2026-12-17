@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { IMG, SITE, categories, childrenOf, CATEGORY_ORDER, PROJECTS } from '../data/site';
-import { CircleArrow } from './ui';
+import { CircleArrow, Pic } from './ui';
 
 const CATS = [...categories].sort((a, b) => CATEGORY_ORDER.indexOf(a.path) - CATEGORY_ORDER.indexOf(b.path));
 const PAGES_MENU = [
@@ -12,7 +12,7 @@ const PAGES_MENU = [
 export function Logo({ light = false }) {
   return (
     <Link to="/" className={`logo ${light ? 'light' : ''}`} aria-label="Tayyab Construction Company home">
-      <span className="logo-mark"><img src={IMG('logo-transparent.png')} alt="Tayyab Construction Company logo" width="34" height="41" /></span>
+      <span className="logo-mark"><Pic src={IMG('logo-transparent.webp')} alt="Tayyab Construction Company logo" width="34" height="41" /></span>
       <span className="logo-word">TAYYAB<small>CONSTRUCTION CO.</small></span>
     </Link>
   );
@@ -45,7 +45,7 @@ export default function Header() {
                   </div>
                 ))}
                 <div className="mega-feat" style={{ '--i': 7 }}>
-                  <img src={IMG('crane.webp')} alt="" />
+                  <Pic src={IMG('crane.webp')} />
                   <div className="mf-body">
                     <p className="mf-t">Not sure where to start?</p>
                     <p>Tell us about your plot and plans. We will guide you.</p>

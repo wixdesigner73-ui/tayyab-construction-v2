@@ -1,9 +1,10 @@
 import { Link, useLocation } from 'react-router-dom';
+import Linked from '../components/Linked';
 import Seo, { orgLd } from '../components/Seo';
-import { PageHero, CTA, Arrow, CircleArrow, Words, SecHead, Accordion, Stat } from '../components/ui';
+import { PageHero, CTA, Arrow, CircleArrow, Words, SecHead, Accordion, Stat, Pic } from '../components/ui';
 import { useReveals } from '../components/hooks';
 import { SERVICES, serviceByPath, childrenOf, CATEGORY_ORDER, STAGES4, QUALITY_POINTS, GALLERY, STATS, FAQS, SITE, IMG } from '../data/site';
-import { PAGES, BASE, BRAND } from '../data/meta.mjs';
+import { PAGES, BASE, BRAND, serviceTitle, clipDesc } from '../data/meta.mjs';
 import NotFound from './NotFound';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -26,7 +27,7 @@ export function ServicesIndex() {
           <div className="grid3 cats">
             {cats.map((c, i) => (
               <Link to={c.path} className="scard wide" key={c.path} data-reveal style={{ '--d': `${(i % 3) * 90}ms` }}>
-                <img data-zoom src={c.image} alt="" loading="lazy" />
+                <Pic data-zoom src={c.image} loading="lazy" />
                 <span className="scard-num">{pad(i + 1)}</span>
                 <div className="scard-in"><h3>{c.name}</h3><p>{c.desc}</p><span className="more">{childrenOf(c.path).length} services <Arrow /></span></div>
               </Link>
@@ -49,7 +50,7 @@ export function ServicesIndex() {
               <div className="kid-grid">
                 {kids.map((k, i) => (
                   <Link to={k.path} className="kcard" key={k.path} data-reveal style={{ '--d': `${(i % 2) * 90}ms` }}>
-                    <span className="kcard-img"><img data-zoom src={k.image} alt="" loading="lazy" /></span>
+                    <span className="kcard-img"><Pic data-zoom src={k.image} loading="lazy" /></span>
                     <span className="kcard-t">{k.name}</span>
                     <span className="kcard-go"><CircleArrow /></span>
                   </Link>
@@ -110,13 +111,13 @@ export default function ServiceDetail() {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: BASE + '/' }, { '@type': 'ListItem', position: 2, name: 'Services', item: BASE + '/our-services/' }, ...(parent ? [{ '@type': 'ListItem', position: 3, name: parent.name, item: BASE + parent.path }] : []), { '@type': 'ListItem', position: parent ? 4 : 3, name: s.name, item: BASE + s.path }],
   }];
-  const title = `${s.seoTitle.replace(/\s*[|–-]\s*Tayyab Construction Company.*$/i, '')} | ${BRAND}`;
+  const title = serviceTitle(s);
   const crumbs = [{ label: 'Home', to: '/' }, { label: 'Services', to: '/our-services/' }, ...(parent ? [{ label: parent.name, to: parent.path }] : []), { label: s.name }];
   const heading = s.h1 === s.name || s.h1.length > 90 ? s.name : s.h1;
 
   return (
     <>
-      <Seo title={title} desc={s.desc} path={s.path} image={s.image} jsonLd={jsonLd} />
+      <Seo title={title} desc={clipDesc(s.desc)} path={s.path} image={s.image} jsonLd={jsonLd} />
       <PageHero title={heading} intro={s.intro} image={s.image} crumbs={crumbs}>
         <div className="phero-actions"><Link className="btn btn-accent" to="/contact-us/">Get a Quote<CircleArrow /></Link><a className="btn btn-ghost" href={SITE.phoneHref}>{SITE.phone}</a></div>
       </PageHero>
@@ -143,17 +144,17 @@ export default function ServiceDetail() {
           </aside>
 
           <div className="sd-body">
-            <div className="sd-hero-img"><img data-parallax src={s.image} alt={`${s.name} by Tayyab Construction Company`} loading="lazy" /></div>
+            <div className="sd-hero-img"><Pic data-parallax src={s.image} alt={`${s.name} by Tayyab Construction Company`} loading="lazy" /></div>
             <div className="sd-badges" data-reveal>
               {STATS.slice(0, 3).map((st) => <div key={st.label}><b>{st.n}{st.suffix}</b><span>{st.label}</span></div>)}
             </div>
             {editorial.map((b, i) => (
               <div className="sd-block" key={i} data-reveal>
                 {b.h && <h2>{b.h}</h2>}
-                {b.ps.map((p, k) => <p key={k}>{p}</p>)}
+                {b.ps.map((p, k) => <p key={k}><Linked text={p} /></p>)}
               </div>
             ))}
-            {!editorial.length && !scope.length && <div className="sd-block"><p>{s.desc}</p></div>}
+            {!editorial.length && !scope.length && <div className="sd-block"><p><Linked text={s.desc} /></p></div>}
 
             {scope.length > 0 && (
               <div className="scope2">
@@ -174,7 +175,7 @@ export default function ServiceDetail() {
                 <h2 className="rv" data-words><Words text="Quality checked before every stage" /></h2>
                 <ul className="ticks" data-reveal>{QUALITY_POINTS.map((q) => <li key={q}>{q}</li>)}</ul>
               </div>
-              <div className="sd-feat-img">{photos.slice(0, 2).map((g, i) => <div key={g.src} className={`sf sf${i}`} data-reveal><img data-zoom src={g.src} alt={g.alt} loading="lazy" /></div>)}</div>
+              <div className="sd-feat-img">{photos.slice(0, 2).map((g, i) => <div key={g.src} className={`sf sf${i}`} data-reveal><Pic data-zoom src={g.src} alt={g.alt} loading="lazy" /></div>)}</div>
             </div>
           </div>
         </div>
@@ -205,7 +206,7 @@ export default function ServiceDetail() {
           <div className="grid3 cats">
             {siblings.map((k, i) => (
               <Link to={k.path} className="scard wide" key={k.path} data-reveal style={{ '--d': `${(i % 3) * 90}ms` }}>
-                <img data-zoom src={k.image} alt="" loading="lazy" />
+                <Pic data-zoom src={k.image} loading="lazy" />
                 <div className="scard-in"><h3>{k.name}</h3><span className="more">View More <Arrow /></span></div>
               </Link>
             ))}

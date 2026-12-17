@@ -35,7 +35,7 @@ export const orgLd = {
   '@type': ['GeneralContractor', 'LocalBusiness'],
   name: BRAND,
   url: BASE,
-  logo: BASE + '/img/logo.jpg',
+  logo: BASE + '/img/logo.webp',
   image: BASE + '/img/project-villa.webp',
   telephone: '+92 321 8889004',
   email: 'info@tayyabconstruction.com',

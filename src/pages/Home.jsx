@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Seo, { orgLd } from '../components/Seo';
-import { Stat, Accordion, CTA, Arrow, CircleArrow, SecHead, Words } from '../components/ui';
+import { Stat, Accordion, CTA, Arrow, CircleArrow, SecHead, Words, Pic } from '../components/ui';
 import { useReveals } from '../components/hooks';
 import { FOUR, STATS, PROJECTS, FAQS, PRINCIPLES, GALLERY, IMG, SITE } from '../data/site';
 import { PAGES } from '../data/meta.mjs';
@@ -27,7 +27,7 @@ function Hero() {
   return (
     <section className="hero-wrap">
       <div className="hero">
-        <div className="hero-bgw"><div className="hero-bg" data-parallax style={{ backgroundImage: `url(${IMG('hero-house.webp')})` }} /></div>
+        <div className="hero-bgw"><Pic className="hero-bg" data-parallax src={IMG('hero-house.webp')} fetchPriority="high" /></div>
         <div className="hero-in">
           <p className="eyebrow light" data-reveal>Welcome to Tayyab Construction</p>
           <h1 data-words><Words text="Building your vision from ground to completion." /></h1>
@@ -50,7 +50,7 @@ function About() {
     <section className="sec about-h">
       <div className="wrap about-h-grid">
         <div className="about-h-img" data-slide="left">
-          <div className="imgbox"><img data-parallax src={IMG('trench-1.webp')} alt="Tayyab Construction staff checking foundation trenches on site" loading="lazy" /></div>
+          <div className="imgbox"><Pic data-parallax src={IMG('trench-1.webp')} alt="Tayyab Construction staff checking foundation trenches on site" loading="lazy" /></div>
           <div className="about-badge"><b>20+</b><span>Years of experience</span></div>
         </div>
         <div className="about-h-copy">
@@ -78,7 +78,7 @@ function Services() {
         <div className="grid4">
           {FOUR.map((f, i) => (
             <Link to={f.to} className="scard" key={f.to} data-reveal style={{ '--d': `${i * 90}ms` }}>
-              <img data-zoom src={IMG(CARD_IMG[i])} alt="" loading="lazy" />
+              <Pic data-zoom src={IMG(CARD_IMG[i])} loading="lazy" />
               <div className="scard-in"><h3>{f.title}</h3><p>{f.text}</p><span className="more">View More <Arrow /></span></div>
             </Link>
           ))}
@@ -99,7 +99,7 @@ function Why() {
         <div className="wmetric"><Stat {...WHY[i].stat} /></div>
       </article>
     );
-    const img = <div className="wimg" key={`i${i}`} data-reveal style={{ '--d': `${i * 100}ms` }}><img data-zoom src={IMG(WHY_IMG[i])} alt="" loading="lazy" /></div>;
+    const img = <div className="wimg" key={`i${i}`} data-reveal style={{ '--d': `${i * 100}ms` }}><Pic data-zoom src={IMG(WHY_IMG[i])} loading="lazy" /></div>;
     cells.push(i % 2 === 0 ? [text, img] : [img, text]);
   });
   // row 1: text, image, text   row 2: image, text, image
@@ -123,7 +123,7 @@ function ProjectsH() {
         <div className="grid4">
           {PROJECTS.slice(0, 4).map((p, i) => (
             <Link to={`/projects/#${slug(p.title)}`} className="scard tall" key={p.title} data-reveal style={{ '--d': `${i * 90}ms` }}>
-              <img data-zoom src={p.img} alt={`${p.title} by Tayyab Construction Company`} loading="lazy" />
+              <Pic data-zoom src={p.img} alt={`${p.title} by Tayyab Construction Company`} loading="lazy" />
               <div className="scard-in"><h3>{p.title}</h3><p>{p.cat}</p><span className="more">View More <Arrow /></span></div>
             </Link>
           ))}
@@ -144,7 +144,7 @@ function Principles() {
             <figure className="tcard" key={p.t} data-reveal style={{ '--d': `${i * 100}ms` }}>
               <span className="tq" aria-hidden="true">“</span>
               <blockquote><p>{p.d}</p></blockquote>
-              <figcaption><img src={GALLERY[i + 1].src} alt="" loading="lazy" /><span><b>{p.t}</b><small>Tayyab Construction Company</small></span></figcaption>
+              <figcaption><Pic src={GALLERY[i + 1].src} loading="lazy" /><span><b>{p.t}</b><small>Tayyab Construction Company</small></span></figcaption>
             </figure>
           ))}
         </div>
@@ -160,8 +160,8 @@ function FaqH() {
         <SecHead center eyebrow="FAQs" title="Got questions? We've got answers" text="Answers to the questions we hear most from clients across Pakistan." />
         <div className="faq-h-grid">
           <div className="faq-collage" data-slide="left">
-            {GALLERY.slice(0, 4).map((g, i) => <div className={`fc fc${i}`} key={g.src}><img data-zoom src={g.src} alt={g.alt} loading="lazy" /></div>)}
-            <span className="fc-badge" aria-hidden="true"><img src={IMG('logo.jpg')} alt="" /></span>
+            {GALLERY.slice(0, 4).map((g, i) => <div className={`fc fc${i}`} key={g.src}><Pic data-zoom src={g.src} alt={g.alt} loading="lazy" /></div>)}
+            <span className="fc-badge" aria-hidden="true"><Pic src={IMG('logo.webp')} /></span>
           </div>
           <div data-slide="right"><Accordion items={FAQS.slice(0, 4)} /></div>
         </div>
@@ -177,11 +177,11 @@ function Blog() {
         <SecHead center eyebrow="News & Blog" title="Articles & blog posts" text="Updates and guides from Tayyab Construction Company." />
         <div className="grid2">
           <article className="bcard" data-reveal>
-            <Link to="/blogs/" className="bcard-img"><img data-zoom src={IMG('towers.webp')} alt="" loading="lazy" /></Link>
+            <Link to="/blogs/" className="bcard-img"><Pic data-zoom src={IMG('towers.webp')} loading="lazy" /></Link>
             <div className="bcard-body"><time dateTime="2025-12-16">December 16, 2025</time><h3><Link to="/blogs/">Best Construction Company in Pakistan</Link></h3><Link to="/blogs/" className="more">Read more <Arrow /></Link></div>
           </article>
           <article className="bcard" data-reveal style={{ '--d': '100ms' }}>
-            <Link to="/blogs/" className="bcard-img"><img data-zoom src={IMG('tameer.webp')} alt="" loading="lazy" /></Link>
+            <Link to="/blogs/" className="bcard-img"><Pic data-zoom src={IMG('tameer.webp')} loading="lazy" /></Link>
             <div className="bcard-body"><time>Construction guide</time><h3><Link to="/blogs/">Tameer — Bunyad Se Takmeel Tak</Link></h3><Link to="/blogs/" className="more">Read more <Arrow /></Link></div>
           </article>
         </div>

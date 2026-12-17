@@ -250,3 +250,12 @@ img[loading="lazy"].ld { opacity: 1; filter: none; }
 .facets a { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 40px; background: var(--soft); color: var(--navy); font-family: var(--head); font-weight: 700; font-size: 15px; transition: background .3s, color .3s, transform .3s; }
 .facets a b { background: #fff; color: var(--navy); min-width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font-size: 12px; padding: 0 6px; }
 .facets a:hover { transform: translateY(-2px); background: #d6f0fd; } .facets a[aria-current="page"] { background: var(--navy); color: #fff; } .facets a[aria-current="page"] b { background: var(--accent); }
+
+/* hero images are real <img> elements (indexable, with alt text) */
+.hero-bg { inset: -4% 0 auto 0; width: 100%; height: 108%; object-fit: cover; object-position: center 60%; max-width: none; opacity: 1 !important; filter: none !important; }
+.phero-bg { position: absolute; left: 0; top: -7%; width: 100%; height: 114%; object-fit: cover; max-width: none; z-index: 0; opacity: 1 !important; filter: none !important; will-change: transform; }
+.phero-box::before { z-index: 1; } .phero-in { z-index: 2; }
+
+/* contextual internal links inside running text */
+.ilink { color: #2f8418; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(92,200,60,.5); text-underline-offset: 3px; transition: color .25s, text-decoration-color .25s; }
+.ilink:hover { color: var(--navy); text-decoration-color: var(--accent); }

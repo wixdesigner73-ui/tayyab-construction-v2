@@ -74,12 +74,7 @@ imgBySlug['foundation-works'] = 'trench-1.webp';
 imgBySlug['technical-and-finishing-services'] = 'blueprint.webp';
 imgBySlug['map-drawing-services'] = 'project-map.webp';
 
-const nameFix = {
-  'industrial-factory-construction-services': 'Industrial & Factory Construction Services',
-  'warehouse-storage-construction-services': 'Warehouse & Storage Construction Services',
-  'agricultural-livestock-construction-services': 'Agricultural & Livestock Construction Services',
-  'pent-house-construction-services': 'Penthouse Construction Services',
-};
+import { NAME_FIX as nameFix } from './meta.mjs';
 export const SERVICES = raw.map((s) => {
   const slug = s.path.split('/').filter(Boolean).pop();
   return { ...s, name: nameFix[slug] || s.name, slug, image: IMG(imgBySlug[slug] || 'crane.webp') };

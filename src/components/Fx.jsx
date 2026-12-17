@@ -47,7 +47,7 @@ export function useFx() {
   useEffect(() => {
     if (reducedMotion()) return;
     const ctx = gsap.context(() => {
-      document.querySelectorAll('.phero-box').forEach((el) => gsap.fromTo(el, { backgroundPositionY: '30%' }, { backgroundPositionY: '70%', ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } }));
+      document.querySelectorAll('.phero-bg').forEach((el) => gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top top', end: 'bottom top', scrub: true } }));
       document.querySelectorAll('[data-parallax]').forEach((el) => {
         gsap.fromTo(el, { yPercent: -7, scale: 1.14 }, { yPercent: 7, scale: 1.14, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
       });

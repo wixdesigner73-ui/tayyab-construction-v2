@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import NotFound from './NotFound';
+import Linked from '../components/Linked';
 import Seo, { orgLd } from '../components/Seo';
-import { PageHero, CTA, Arrow, Accordion, Stat, Words } from '../components/ui';
+import { PageHero, CTA, Arrow, Accordion, Stat, Words, Pic } from '../components/ui';
 import QuoteForm from '../components/QuoteForm';
 import { useReveals } from '../components/hooks';
 import { SITE, STATS, PROJECTS, FAQS, PRINCIPLES, STAGES4, QUALITY_POINTS, TICKER, GALLERY, IMG, categories } from '../data/site';
@@ -22,7 +23,7 @@ export function About() {
         <p data-reveal>Execution on site follows a disciplined and methodical process. Skilled labour, experienced supervisors, and structured workflows allow consistent progress while maintaining strict quality control. Every phase is monitored closely so timelines are met without compromising workmanship, and safety protocols and industry standards remain a constant priority.</p>
         <p data-reveal>Client collaboration is central to the approach. Transparent communication channels, regular updates and milestones aligned with client requirements mean expectations are managed effectively and adjustments can be made proactively.</p>
       </div>
-      <figure className="about-fig" data-slide="right"><img data-zoom src={IMG('trench-2.webp')} alt="Tayyab Construction staff measuring a foundation trench" loading="lazy" /></figure>
+      <figure className="about-fig" data-slide="right"><Pic data-zoom src={IMG('trench-2.webp')} alt="Tayyab Construction staff measuring a foundation trench" loading="lazy" /></figure>
     </div></section>
     <section className="stats"><div className="wrap stats-grid">{STATS.map((s) => <Stat key={s.label} {...s} />)}</div></section>
     <section className="sec soft"><div className="wrap">
@@ -32,7 +33,7 @@ export function About() {
     <section className="sd-quality"><div className="wrap sd-q-grid">
       <div><p className="eyebrow"><span className="dot" />Why choose us</p><h2 data-words className="rv"><Words text="Why Choose Tayyab Construction Company" /></h2>
         <ul className="ticks" data-reveal><li>Experienced construction team</li><li>Planned project execution</li><li>Quality materials and workmanship</li><li>Reliable project delivery</li></ul></div>
-      <div className="sd-photos">{GALLERY.slice(2, 5).map((g) => <figure key={g.src} data-reveal><img data-zoom src={g.src} alt={g.alt} loading="lazy" /></figure>)}</div>
+      <div className="sd-photos">{GALLERY.slice(2, 5).map((g) => <figure key={g.src} data-reveal><Pic data-zoom src={g.src} alt={g.alt} loading="lazy" /></figure>)}</div>
     </div></section>
     <CTA />
   </>);
@@ -58,8 +59,8 @@ export function Projects() {
       </nav>
       {list.map((p, i) => (
         <article className={`pp ${i % 2 ? 'flip' : ''}`} key={p.title} id={p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')} data-reveal>
-          <div className="pp-img"><img data-zoom src={p.img} alt={`${p.title} by Tayyab Construction Company`} loading="lazy" /></div>
-          <div className="pp-copy"><p className="bn">{String(i + 1).padStart(2, '0')} — {p.cat}</p><h2>{p.title}</h2><p>{p.text}</p></div>
+          <div className="pp-img"><Pic data-zoom src={p.img} alt={`${p.title} by Tayyab Construction Company`} loading="lazy" /></div>
+          <div className="pp-copy"><p className="bn">{String(i + 1).padStart(2, '0')} — {p.cat}</p><h2>{p.title}</h2><p><Linked text={p.text} /></p></div>
         </article>
       ))}
     </div></section>
@@ -115,7 +116,7 @@ export function Blogs() {
         <Link to="/contact-us/" className="link-arrow">Talk to the team <Arrow /></Link>
       </article>
       <article className="post guide" data-reveal>
-        <img src={IMG('tameer.webp')} alt="Tameer construction guide cover" loading="lazy" />
+        <Pic src={IMG('tameer.webp')} alt="Tameer construction guide cover" loading="lazy" />
         <div><p className="eyebrow"><span className="dot" />Your construction guide</p><h2>Tameer — Bunyad Se Takmeel Tak</h2>
           <p>A practical construction guide for homeowners, investors, and beginners. Learn the complete home-building process, avoid expensive mistakes, manage budgets effectively, and make informed construction decisions from foundation to final finishing.</p>
           <a className="link-arrow" href="https://tayyabconstructioncompany.com/product/tameer-a-step-by-step-guide-for-building-your-dream-home/" target="_blank" rel="noopener noreferrer">View the guide <Arrow /></a></div>

@@ -21,3 +21,25 @@ export const PROJECT_FACETS = [
   { slug: 'architectural-planning', label: 'Architectural Planning', cat: 'Architectural Planning' },
 ];
 for (const f of PROJECT_FACETS) PAGES[`/projects/category/${f.slug}/`] = { title: `${f.label} Projects | ${BRAND}`, desc: `${f.label} projects by Tayyab Construction Company, a construction company in Lahore and Islamabad, Pakistan.` };
+
+// Search-friendly lengths: titles up to ~60 characters, descriptions up to ~158.
+export const clipDesc = (d, max = 158) => {
+  if (d.length <= max) return d;
+  const cut = d.slice(0, max); const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '));
+  return stop > 90 ? cut.slice(0, stop + 1) : cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:\-–]$/, '') + '…';
+};
+export const serviceTitle = (s0) => {
+  const s = { ...s0, name: serviceName(s0) };
+  const full = `${s.name} | ${BRAND}`;
+  if (full.length <= 62) return full;
+  const mid = `${s.name} | Tayyab Construction`;
+  return mid.length <= 62 ? mid : `${s.name} in Pakistan`.length <= 62 ? `${s.name} in Pakistan` : s.name;
+};
+
+export const NAME_FIX = {
+  'industrial-factory-construction-services': 'Industrial & Factory Construction Services',
+  'warehouse-storage-construction-services': 'Warehouse & Storage Construction Services',
+  'agricultural-livestock-construction-services': 'Agricultural & Livestock Construction Services',
+  'pent-house-construction-services': 'Penthouse Construction Services',
+};
+export const serviceName = (s) => NAME_FIX[s.path.split('/').filter(Boolean).pop()] || s.name;
