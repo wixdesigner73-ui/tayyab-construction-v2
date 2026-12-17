@@ -1,42 +1,76 @@
 import { Link, useLocation } from 'react-router-dom';
 import Seo, { orgLd } from '../components/Seo';
-import { PageHero, CTA, Arrow, Words } from '../components/ui';
+import { PageHero, CTA, Arrow, CircleArrow, Words, SecHead, Accordion, Stat } from '../components/ui';
 import { useReveals } from '../components/hooks';
-import { SERVICES, serviceByPath, childrenOf, CATEGORY_ORDER, STAGES4, QUALITY_POINTS, GALLERY, IMG } from '../data/site';
+import { SERVICES, serviceByPath, childrenOf, CATEGORY_ORDER, STAGES4, QUALITY_POINTS, GALLERY, STATS, FAQS, SITE, IMG } from '../data/site';
 import { PAGES, BASE, BRAND } from '../data/meta.mjs';
 import NotFound from './NotFound';
+
+const pad = (n) => String(n).padStart(2, '0');
+const short = (n) => n.replace(/ (Construction )?Services?$/i, '');
 
 export function ServicesIndex() {
   useReveals('svc');
   const m = PAGES['/our-services/'];
+  const cats = CATEGORY_ORDER.map(serviceByPath).filter(Boolean);
   return (
     <>
       <Seo {...m} path="/our-services/" jsonLd={orgLd} />
-      <PageHero eyebrow="Our services" title="Comprehensive Construction Services" image={IMG('crane.webp')}
-        intro="We provide end-to-end construction and consultancy services across Pakistan: residential, commercial, industrial and factory, agricultural and livestock, warehouse and storage, technical and finishing works, and real estate consultancy."
+      <PageHero title="Our Construction Services" image={IMG('crane.webp')}
+        intro="End-to-end construction and consultancy across Pakistan: residential, commercial, industrial, agricultural, warehouse and technical works."
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Services' }]} />
-      <section className="svc-index">
+
+      <section className="sec bp">
         <div className="wrap">
-          {CATEGORY_ORDER.map((p, ci) => {
-            const c = serviceByPath(p); if (!c) return null;
-            const kids = childrenOf(p);
-            return (
-              <article className="svc-cat" key={p} data-reveal>
-                <div className="svc-cat-main">
-                  <span className="bn">{String(ci + 1).padStart(2, '0')}</span>
-                  <h2><Link to={p}>{c.name}</Link></h2>
-                  <p>{c.desc}</p>
-                  <Link to={p} className="link-arrow">Explore {c.name} <Arrow /></Link>
-                </div>
-                <ul className="svc-cat-kids">
-                  {kids.map((k) => <li key={k.path}><Link to={k.path}><img src={k.image} alt="" loading="lazy" /><span>{k.name}</span><Arrow /></Link></li>)}
-                </ul>
-              </article>
-            );
-          })}
+          <SecHead center eyebrow="What we do" title="Everything you need to build, under one roof" text="Choose a category to see the individual services, or jump straight to the one you need." />
+          <div className="grid3 cats">
+            {cats.map((c, i) => (
+              <Link to={c.path} className="scard wide" key={c.path} data-reveal style={{ '--d': `${(i % 3) * 90}ms` }}>
+                <img data-zoom src={c.image} alt="" loading="lazy" />
+                <span className="scard-num">{pad(i + 1)}</span>
+                <div className="scard-in"><h3>{c.name}</h3><p>{c.desc}</p><span className="more">{childrenOf(c.path).length} services <Arrow /></span></div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
-      <CTA title="Discuss Your Construction Requirements" text="Contact us today to review your project requirements." />
+
+      {cats.map((c, ci) => {
+        const kids = childrenOf(c.path);
+        return (
+          <section className={`sec cat-sec ${ci % 2 === 0 ? 'soft' : ''}`} key={c.path} id={c.path.split('/').filter(Boolean).pop()}>
+            <div className="wrap cat-grid">
+              <div className="cat-copy">
+                <span className="cat-n" data-reveal>{pad(ci + 1)}</span>
+                <h2 className="rv" data-words><Words text={c.name} /></h2>
+                <p data-reveal>{c.desc}</p>
+                <Link to={c.path} className="btn btn-accent" data-reveal>Explore {short(c.name)}<CircleArrow /></Link>
+              </div>
+              <div className="kid-grid">
+                {kids.map((k, i) => (
+                  <Link to={k.path} className="kcard" key={k.path} data-reveal style={{ '--d': `${(i % 2) * 90}ms` }}>
+                    <span className="kcard-img"><img data-zoom src={k.image} alt="" loading="lazy" /></span>
+                    <span className="kcard-t">{k.name}</span>
+                    <span className="kcard-go"><CircleArrow /></span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })}
+
+      <section className="stat-band">
+        <div className="wrap stat-band-in">{STATS.map((s) => <Stat key={s.label} {...s} />)}</div>
+      </section>
+
+      <section className="sec">
+        <div className="wrap">
+          <SecHead center eyebrow="How we work" title="Four stages, one point of contact" text="Every service follows the same disciplined path from first conversation to handover." />
+          <ol className="steps">{STAGES4.map((st, i) => <li key={st.t} data-reveal style={{ '--d': `${i * 100}ms` }}><span className="step-n">{pad(i + 1)}</span><h3>{st.t}</h3><p>{st.d}</p></li>)}</ol>
+        </div>
+      </section>
+      <CTA title="Discuss your construction requirements" text="Contact us today to review your project requirements." />
     </>
   );
 }
@@ -66,7 +100,8 @@ export default function ServiceDetail() {
   const scope = blocks.filter((b) => b.h && b.ps.length === 1 && b.ps[0].length < 170 && b.h.length < 60);
   const editorial = blocks.filter((b) => !scope.includes(b) && (b.ps.length || b.h));
   const related = (kids.length ? kids : SERVICES.filter((x) => x.parent === s.parent && x.path !== s.path)).slice(0, 6);
-  const siblings = related.length ? related : SERVICES.filter((x) => x.parent === '/our-services/' && x.path !== s.path).slice(0, 4);
+  const siblings = related.length ? related : SERVICES.filter((x) => x.parent === '/our-services/' && x.path !== s.path).slice(0, 3);
+  const sideList = top ? [top, ...childrenOf(top.path)] : SERVICES.filter((x) => x.parent === '/our-services/');
   const photos = GALLERY.filter((g) => g.src !== s.image).slice(0, 3);
   const jsonLd = [orgLd, {
     '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.name, description: s.desc,
@@ -77,18 +112,41 @@ export default function ServiceDetail() {
   }];
   const title = `${s.seoTitle.replace(/\s*[|–-]\s*Tayyab Construction Company.*$/i, '')} | ${BRAND}`;
   const crumbs = [{ label: 'Home', to: '/' }, { label: 'Services', to: '/our-services/' }, ...(parent ? [{ label: parent.name, to: parent.path }] : []), { label: s.name }];
+  const heading = s.h1 === s.name || s.h1.length > 90 ? s.name : s.h1;
 
   return (
     <>
       <Seo title={title} desc={s.desc} path={s.path} image={s.image} jsonLd={jsonLd} />
-      <PageHero eyebrow={top ? top.name : 'Service'} title={s.h1 === s.name || s.h1.length > 90 ? s.name : s.h1} intro={s.intro} image={s.image} crumbs={crumbs}>
-        <div className="phero-actions"><Link className="btn btn-accent" to="/contact-us/">Get a Quote</Link><a className="btn btn-ghost" href="tel:+923218889004">+92 321 8889004</a></div>
+      <PageHero title={heading} intro={s.intro} image={s.image} crumbs={crumbs}>
+        <div className="phero-actions"><Link className="btn btn-accent" to="/contact-us/">Get a Quote<CircleArrow /></Link><a className="btn btn-ghost" href={SITE.phoneHref}>{SITE.phone}</a></div>
       </PageHero>
 
-      <section className="sd-main">
-        <div className="wrap sd-grid">
-          <div className="sd-article">
-            <div className="sd-figure" data-reveal><img data-zoom src={s.image} alt={`${s.name} by Tayyab Construction Company`} loading="lazy" /></div>
+      <section className="sec sd-layout-sec">
+        <div className="wrap sd-layout">
+          <aside className="sd-side">
+            <div className="side-list" data-slide="left">
+              <h3>{top ? short(top.name) : 'Services'}</h3>
+              <ul>
+                {sideList.map((x) => (
+                  <li key={x.path}><Link to={x.path} className={x.path === s.path ? 'on' : ''}>{x.name}<Arrow /></Link></li>
+                ))}
+              </ul>
+            </div>
+            <div className="side-cta" data-reveal>
+              <span className="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" /></svg></span>
+              <h3>Discuss your project</h3>
+              <p>Share drawings, a site location or a rough brief. The team will respond with next steps.</p>
+              <a className="side-phone" href={SITE.phoneHref}>{SITE.phone}</a>
+              <a className="side-mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              <Link className="btn btn-accent" to="/contact-us/">Request a Quote<CircleArrow /></Link>
+            </div>
+          </aside>
+
+          <div className="sd-body">
+            <div className="sd-hero-img"><img data-parallax src={s.image} alt={`${s.name} by Tayyab Construction Company`} loading="lazy" /></div>
+            <div className="sd-badges" data-reveal>
+              {STATS.slice(0, 3).map((st) => <div key={st.label}><b>{st.n}{st.suffix}</b><span>{st.label}</span></div>)}
+            </div>
             {editorial.map((b, i) => (
               <div className="sd-block" key={i} data-reveal>
                 {b.h && <h2>{b.h}</h2>}
@@ -96,58 +154,65 @@ export default function ServiceDetail() {
               </div>
             ))}
             {!editorial.length && !scope.length && <div className="sd-block"><p>{s.desc}</p></div>}
+
+            {scope.length > 0 && (
+              <div className="scope2">
+                <h2 className="rv" data-words><Words text="What this service covers" /></h2>
+                <ul>
+                  {scope.map((b, i) => (
+                    <li key={b.h} data-reveal style={{ '--d': `${(i % 2) * 90}ms` }}>
+                      <span className="scope-ic">{pad(i + 1)}</span>
+                      <div><h3>{b.h}</h3><p>{b.ps[0]}</p></div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="sd-feat">
+              <div className="sd-feat-copy">
+                <h2 className="rv" data-words><Words text="Quality checked before every stage" /></h2>
+                <ul className="ticks" data-reveal>{QUALITY_POINTS.map((q) => <li key={q}>{q}</li>)}</ul>
+              </div>
+              <div className="sd-feat-img">{photos.slice(0, 2).map((g, i) => <div key={g.src} className={`sf sf${i}`} data-reveal><img data-zoom src={g.src} alt={g.alt} loading="lazy" /></div>)}</div>
+            </div>
           </div>
-          <aside className="sd-aside" data-reveal>
-            <h3>Discuss your project</h3>
-            <p>Share drawings, a site location or a rough brief. The team will respond with next steps.</p>
-            <Link className="btn btn-accent" to="/contact-us/">Request a Quote</Link>
-            <a className="aside-line" href="tel:+923218889004">+92 321 8889004</a>
-            <a className="aside-line" href="mailto:info@tayyabconstruction.com">info@tayyabconstruction.com</a>
-            <span className="aside-line mute">Lahore, Islamabad, Pakistan</span>
-          </aside>
         </div>
       </section>
 
-      {scope.length > 0 && (
-        <section className="sd-scope sec soft">
-          <div className="wrap">
-            <div className="sec-head"><p className="eyebrow"><span className="dot" />Scope of work</p><h2 data-words className="rv"><Words text="What this service covers" /></h2></div>
-            <ul className="scope-grid">
-              {scope.map((b, i) => <li key={b.h} data-reveal style={{ '--d': `${(i % 4) * 70}ms` }}><span className="bn">{String(i + 1).padStart(2, '0')}</span><h3>{b.h}</h3><p>{b.ps[0]}</p></li>)}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      <section className="sd-process">
+      <section className="sec soft bp sd-process">
         <div className="wrap">
-          <div className="sec-head"><p className="eyebrow"><span className="dot" />Planning and execution</p><h2 data-words className="rv"><Words text="Four stages, one point of contact" /></h2></div>
-          <ol className="proc-grid dark">
-            {STAGES4.map((st, i) => <li key={st.t} data-reveal style={{ '--d': `${i * 80}ms` }}><span className="pn">{st.n}</span><h3>{st.t}</h3><p>{st.d}</p></li>)}
-          </ol>
+          <SecHead center eyebrow="Planning and execution" title="Four stages, one point of contact" text="From the first conversation to the final handover, the same team stays with your project." />
+          <ol className="steps">{STAGES4.map((st, i) => <li key={st.t} data-reveal style={{ '--d': `${i * 100}ms` }}><span className="step-n">{pad(i + 1)}</span><h3>{st.t}</h3><p>{st.d}</p></li>)}</ol>
         </div>
       </section>
 
-      <section className="sd-quality">
-        <div className="wrap sd-q-grid">
-          <div>
-            <p className="eyebrow"><span className="dot" />Quality and technical standards</p>
-            <h2 data-words className="rv"><Words text="Quality checked before every stage." /></h2>
-            <ul className="ticks" data-reveal>{QUALITY_POINTS.map((q) => <li key={q}>{q}</li>)}</ul>
+      <section className="sec faq-s">
+        <div className="wrap faq-s-grid">
+          <div className="faq-s-copy">
+            <h3 className="eyebrow" data-reveal>FAQs</h3>
+            <h2 className="rv" data-words><Words text="Questions about this service?" /></h2>
+            <p data-reveal>Can't find what you need? Call or message the team and we will help you plan the next step.</p>
+            <Link to="/contact-us/" className="btn btn-accent" data-reveal>Ask the team<CircleArrow /></Link>
           </div>
-          <div className="sd-photos">{photos.map((g) => <figure key={g.src} data-reveal><img data-zoom src={g.src} alt={g.alt} loading="lazy" /></figure>)}</div>
+          <Accordion items={FAQS.slice(0, 5)} />
         </div>
       </section>
 
-      <section className="sd-related sec">
+      <section className="sec soft sd-related">
         <div className="wrap">
-          <div className="sec-head"><p className="eyebrow"><span className="dot" />Related services</p><h2 data-reveal className="rv">{kids.length ? `${s.name.replace(/ Services$/, '')} services` : 'Related services'}</h2></div>
-          <ul className="rel-grid">
-            {siblings.map((k) => <li key={k.path} data-reveal><Link to={k.path}><div className="rel-img"><img data-zoom src={k.image} alt="" loading="lazy" /></div><h3>{k.name}</h3><Arrow /></Link></li>)}
-          </ul>
+          <SecHead center eyebrow="Related services" title={kids.length ? `${short(s.name)} services` : 'More services you may need'} />
+          <div className="grid3 cats">
+            {siblings.map((k, i) => (
+              <Link to={k.path} className="scard wide" key={k.path} data-reveal style={{ '--d': `${(i % 3) * 90}ms` }}>
+                <img data-zoom src={k.image} alt="" loading="lazy" />
+                <div className="scard-in"><h3>{k.name}</h3><span className="more">View More <Arrow /></span></div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
-      <CTA title={`Plan Your ${s.name.replace(/ (Construction )?Services?$/i, '')} Project With Confidence`} text="Tayyab Construction Company is ready to take on new construction projects across Pakistan. Contact the team to discuss requirements, planning considerations, and execution expectations." />
+      <CTA title={`Plan your ${short(s.name).toLowerCase()} project with confidence`} text="Tayyab Construction Company is ready to take on new construction projects across Pakistan. Contact the team to discuss requirements, planning considerations, and execution expectations." />
     </>
   );
 }
