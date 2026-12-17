@@ -38,12 +38,21 @@ export default function Header() {
             <NavLink to="/our-services/" className={({ isActive }) => (isActive || pathname.startsWith('/our-services/') ? 'active' : '')}>Services<Chevron /></NavLink>
             <div className="sub mega" role="menu" aria-label="Services">
               <div className="mega-in">
-                {CATS.map((c) => (
-                  <div key={c.path} className="mega-col">
-                    <Link to={c.path} className="mega-h" role="menuitem">{c.name}</Link>
-                    {childrenOf(c.path).map((k) => <Link key={k.path} to={k.path} role="menuitem">{k.name}</Link>)}
+                {CATS.map((c, i) => (
+                  <div key={c.path} className="mega-col" style={{ '--i': i }}>
+                    <Link to={c.path} className="mega-h" role="menuitem"><b>{String(i + 1).padStart(2, '0')}</b><span>{c.name.replace(/ Services$/, '')}</span></Link>
+                    {childrenOf(c.path).map((k) => <Link key={k.path} to={k.path} role="menuitem" className="mega-l"><span>{k.name.replace(/ Services$/, '')}</span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" /></svg></Link>)}
                   </div>
                 ))}
+                <div className="mega-feat" style={{ '--i': 7 }}>
+                  <img src={IMG('crane.webp')} alt="" />
+                  <div className="mf-body">
+                    <h4>Not sure where to start?</h4>
+                    <p>Tell us about your plot and plans. We will guide you.</p>
+                    <Link to="/contact-us/" className="btn btn-accent" role="menuitem">Get a Free Quote</Link>
+                    <a className="mf-tel" href={SITE.phoneHref}>{SITE.phone}</a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
